@@ -271,8 +271,13 @@ commands, flags, command groups, aliases, examples and errors:
 - [`examples/cling_example.cr`](examples/cling_example.cr) — plain
   `Cling::Command` subclass syntax
 
+Both examples demonstrate Crystal's stdlib **ECR** template system for the
+`--format=ecr` mode using [`examples/message.ecr`](examples/message.ecr)
+(compiled into the binary at build time), alongside `--format=json` and the
+default `table` output.
+
 Build them incrementally with `make build-examples`, which only rebuilds an
-example when that example or a file in `src/` changes:
+example when that example, an ECR template, or a file in `src/` changes:
 
 ```console
 $ make build-examples

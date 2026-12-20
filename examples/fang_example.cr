@@ -1,14 +1,15 @@
 require "time"
+require "ecr"
+require "json"
 require "../src/fang"
 
 # Crystal port of vendor/fang/example/main.go using Fang::Command syntax.
 FORMAT_DESCRIPTION = <<-TEXT
-  Pretty-print the output using a Go template or one of the following special values
-  'table':            Print output in table format with column headers (default)
-  'table TEMPLATE':   Print output in table format using the given Go template
+  Pretty-print the output using a Crystal stdlib ECR template or one of the following special values
+  'table':            Print output in table format (default)
   'json':             Print in JSON format
-  'TEMPLATE':         Print output using the given Go template.
-  Refer to https://docs.docker.com/go/formatting/ for more information about formatting output with templates
+  'ecr':              Print output using the ECR template examples/message.ecr
+  ECR templates are compiled into the binary at build time; see https://crystal-lang.org/api/ECR.html
   TEXT
 
 ROOT_EXAMPLE = <<-EXAMPLE
@@ -73,6 +74,19 @@ LONG_ERROR = "a super long error string that is meant to test the error handling
              "messages and whether it can display them properly without breaking the layout or " \
              "causing any issues"
 
+module ExampleFormat
+  def self.render(format : String, message : String) : String
+    case format
+    when "json"
+      {"message" => message}.to_json
+    when "ecr"
+      ECR.render("#{__DIR__}/message.ecr").chomp
+    else
+      message
+    end
+  end
+end
+
 root = Fang::Command.create(
   "example",
   use: "example [args]",
@@ -83,7 +97,9 @@ root = Fang::Command.create(
   if options.get?("error").try(&.to_bool?) == true
     raise "we have an error"
   end
-  cmd.fang_stdout.puts "You ran the root command. Now try --help."
+  format = options.get?("format").try(&.as_s?) || "table"
+  message = "You ran the root command. Now try --help."
+  cmd.fang_stdout.puts ExampleFormat.render(format, message)
 end
 
 root.fang_persistent_flag(

@@ -80,3 +80,6 @@ shells other than nushell, and Crystal's lack of `debug.BuildInfo`.
 - 2026-12-20 — `Fang::VERSION` now derives from `shard.yml` at compile time
   and is used as the default `--version`; updating `shard.yml` updates both
   metadata and CLI version.
+- 2026-12-20 — Example `--format` now uses Crystal stdlib ECR
+  (`examples/message.ecr`, `--format=ecr`, `--format=json`) instead of Go
+  template wording; `make build-examples` tracks `.ecr` template changes.

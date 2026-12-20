@@ -5,6 +5,7 @@ PORTING_GRAMMAR_DIR ?= $(PORTING_GRAMMARS)
 SRC_FILES := $(shell find src -name '*.cr')
 EXAMPLE_SRC_FILES := $(wildcard examples/*.cr)
 EXAMPLE_BINARIES := $(patsubst examples/%.cr,bin/examples/%,$(EXAMPLE_SRC_FILES))
+EXAMPLE_TEMPLATE_FILES := $(wildcard examples/*.ecr)
 
 .PHONY: install update format lint test inventory build-examples porting-init porting-baseline porting-audit porting-reconcile scrub-sidecars
 
@@ -25,7 +26,7 @@ test:
 
 build-examples: $(EXAMPLE_BINARIES)
 
-bin/examples/%: examples/%.cr $(SRC_FILES)
+bin/examples/%: examples/%.cr $(SRC_FILES) $(EXAMPLE_TEMPLATE_FILES)
 	@mkdir -p $(dir $@)
 	CRYSTAL_CACHE_DIR=$(CRYSTAL_CACHE_DIR) crystal build $< -o $@
 

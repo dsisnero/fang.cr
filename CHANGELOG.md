@@ -32,6 +32,9 @@ in place of Cobra.
 - Crystal ports of the upstream example in `examples/fang_example.cr`
   (`Fang::Command` syntax) and `examples/cling_example.cr`
   (`Cling::Command` syntax), with an incremental `make build-examples` target.
+  The example `--format` flag now documents Crystal stdlib ECR templates and
+  renders `--format=ecr` through `examples/message.ecr` (plus `--format=json`)
+  instead of referencing Go templates.
 - README section and `docs/why-fang.md` explaining Fang's value beyond Cling
   and Cobra, what it owns vs what Cling owns, and when to use it.
 

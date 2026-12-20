@@ -19,4 +19,9 @@ Run one:
 ```bash
 bin/examples/fang_example --help
 bin/examples/cling_example --help
+bin/examples/fang_example --format=ecr
+bin/examples/cling_example --format=json
 ```
+
+The examples use Crystal's stdlib `ECR` templating for the `--format=ecr`
+mode; `examples/message.ecr` is compiled into the binaries at build time.
