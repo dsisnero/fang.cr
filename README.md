@@ -48,6 +48,117 @@ framework.
 > Upgrading from Fang v1? Check out the
 > [upgrade guide](docs/upgrade_guide_v2.md).
 
+## Why Fang?
+
+**Fang is not a CLI parser.** Cling (the Crystal replacement for Cobra) already
+does command routing, argument/option parsing and lifecycle hooks. Fang is the
+opinionated **presentation and command-lifecycle layer** on top of it. You keep
+your Cling commands; Fang turns their default library output into a complete,
+styled CLI experience without writing a help renderer, error printer, manpage
+generator or completion wiring yourself.
+
+The easiest way to see the distinction is to look at what each layer owns:
+
+| Concern | Cling alone | Cobra (Go) | Fang on Cling (this port) |
+| --- | --- | --- | --- |
+| Command tree, aliases, parsing, hooks | Yes | Yes | Uses Cling |
+| Help flag / `help [command]` | Base `Command` is unopinionated; you wire them (or extend `MainCommand`) | Yes, plain templates | Added automatically with styled help |
+| Styled help, usage, examples, flags | No | No (plain templates) | Yes, with adaptive themes and width handling |
+| Styled errors and usage hint | No | Basic `Error:` | Yes: `ERROR` badge, wrapped message, `Try --help for usage.` |
+| Command groups, help topics, examples metadata | Not built in | Yes, via Cobra fields/templates | Layered onto Cling commands and rendered by Fang's help |
+| Persistent flags | `inherit_options` copies options at `add_command` time | Yes | `fang_persistent_flag` with ancestor lookup |
+| Automatic `--version` | Optional `MainCommand` printing a fixed string | Yes when `Version` is set | Yes, with commit abbreviation, fallback and opt-out |
+| Hidden `man` command | No | Not a built-in command | Yes, generates roff manpages |
+| Completion command | No | Default command (bash/zsh/fish/powershell) | Yes, plus nushell and `--no-descriptions` handling |
+| Custom help sections / theme API | No | No | `HelpSection`, `ColorScheme`, `ColorSchemeFunc`, `ErrorHandler` |
+| Terminal color downsampling / profile detection | No | No | Yes, via Lipgloss + Colorprofile |
+| Test-width/golden-friendly output | Basic formatter | Templates | Yes, columns/wrapping/truncation with `__FANG_TEST_WIDTH` |
+
+### What Cling gives you
+
+Cling is deliberately modular: you define commands by subclassing
+`Cling::Command`, declare arguments and options in `setup`, and implement
+`run`/`pre_run`/`post_run`. It parses input, resolves subcommands and gives you
+a `Formatter` for a basic plain-text help template. It does not install help or
+version commands automatically, does not style anything, and has no concept of
+command groups, examples, manpages, shell completion or styled error panels.
+
+### What Cobra gives you (and why Fang exists upstream)
+
+Cobra is Go's established CLI framework. It provides the command/flags model,
+default help/usage templates, groups/help topics, completion generation and
+version flags. Its help and error output is still plain text and template
+driven. Fang exists because most applications want more than the default
+templates: a styled help page, styled and consistent errors, examples and
+groups rendered cleanly, manpages generated from the command tree, adaptive
+light/dark themes, color profile downsampling, and built-in completion
+commands including nushell. Fang's job is to apply that layer around a Cobra
+command tree.
+
+### What this Crystal port adds beyond Cling
+
+In this port Cling replaces Cobra as the parser/host, and Fang supplies the
+batteries:
+
+- **One-call setup**: `Fang.execute(root)` installs `-h/--help`, `help
+  [command]`, `-v/--version`, the hidden `man` command and the `completion`
+  command, then executes the command tree.
+- **Styled help and UX**: title/usage/examples/commands/flags sections,
+  aligned columns, terminal-width wrapping and truncation (capped at 120
+  columns), multiline flag descriptions, default values, title-cased first
+  words, and command groups/help topics.
+- **Styled errors**: a themed `ERROR` panel, wrapped error text, and a
+  `Try --help for usage.` hint for recognized usage errors; default usage
+  output is suppressed after errors. `with_error_handler` lets you replace it.
+- **Themes**: `DefaultColorScheme` (adaptive light/dark), `AnsiColorScheme`,
+  `ColorSchemeFunc` and `Styles`; output is automatically downsampled to the
+  terminal's color profile through Lipgloss/Colorprofile.
+- **Cobra-style metadata on Cling commands**: `use`, `example`, `group_id`,
+  persistent flags, argument validators (`Fang.no_args`, `exact_args`, etc.),
+  help topics, aliases, hidden flags/commands and Cobra-compatible flag
+  parsing/error messages.
+- **Manpages and completions**: a hidden `man` command that builds roff
+  manpages from the command tree, and a `completion` command with `bash`,
+  `zsh`, `fish`, `powershell` and `nushell`.
+- **Options that opt out**: `without_completions`, `without_manpage`,
+  `without_version`, `with_version`, `with_commit`, `with_theme`,
+  `with_help_sections`, `with_error_handler`, `with_notify_signal`.
+
+### In practice
+
+With Cling alone you write the parser **and** wire presentation/lifecycle
+boilerplate. With Fang you write the same Cling commands and wrap execution
+once:
+
+```crystal
+root = GreetCommand.new   # a normal Cling::Command subclass
+if error = Fang.execute(root)
+  exit 1
+end
+```
+
+Your Cling arguments, options, subcommands and hooks (`pre_run`, `run`,
+`post_run`, `on_error`) remain in charge of behavior. Fang only owns what the
+user sees: help, usage, errors, version, manpages, completions and color/theme
+handling. Try the ported vendor example to see the difference:
+
+```console
+$ make build-examples
+$ bin/examples/cling_example --help
+$ bin/examples/cling_example --version
+$ bin/examples/cling_example --nope
+$ bin/examples/cling_example sub --help
+$ bin/examples/cling_example completion nushell | head
+$ bin/examples/cling_example man | head
+```
+
+Use Fang when you are building a real terminal CLI with Cling and want a
+consistent, polished UX with minimal code. You do not need Fang for tests that
+only exercise Cling's parser or for tiny internal tools that are happy with
+plain `Cling::Formatter` output. See
+[docs/why-fang.md](docs/why-fang.md) for a longer comparison and a feature
+walkthrough.
+
 ## Usage
 
 Add the dependency to your `shard.yml`:
@@ -219,6 +330,7 @@ Use `without_manpage` or `without_completions` to opt out.
 
 ## Documentation
 
+- [Why Fang? — Cling/Cobra comparison](docs/why-fang.md)
 - [Porting plan and parity status](plans/parity.md)
 - [Developer entrypoint](AGENTS.md)
 - [Intentional divergences](docs/divergences.md)

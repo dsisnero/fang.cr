@@ -75,3 +75,5 @@ shells other than nushell, and Crystal's lack of `debug.BuildInfo`.
 - 2026-12-20 — README Cling guide and both upstream-example ports
   (`examples/fang_example.cr`, `examples/cling_example.cr`) added with the
   incremental `make build-examples` target.
+- 2026-12-20 — Added README "Why Fang?" section and `docs/why-fang.md`
+  explaining Fang's role above Cling/Cobra and its concrete usage benefits.
