@@ -1,0 +1,534 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "id": "error_test.go::function::TestIsUsageError",
+      "name": "TestIsUsageError",
+      "kind": "function",
+      "file": "error_test.go",
+      "qualified_name": "TestIsUsageError",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "example/main.go::function::main",
+      "name": "main",
+      "kind": "function",
+      "file": "example/main.go",
+      "qualified_name": "main",
+      "signature": "()"
+    },
+    {
+      "id": "example/main.go::constant::groupID",
+      "name": "groupID",
+      "kind": "constant",
+      "file": "example/main.go",
+      "qualified_name": "groupID",
+      "signature": null
+    },
+    {
+      "id": "fang.go::constant::shaLen",
+      "name": "shaLen",
+      "kind": "constant",
+      "file": "fang.go",
+      "qualified_name": "shaLen",
+      "signature": null
+    },
+    {
+      "id": "fang.go::type::ErrorHandler",
+      "name": "ErrorHandler",
+      "kind": "type",
+      "file": "fang.go",
+      "qualified_name": "ErrorHandler",
+      "signature": null
+    },
+    {
+      "id": "fang.go::type::HelpSection",
+      "name": "HelpSection",
+      "kind": "type",
+      "file": "fang.go",
+      "qualified_name": "HelpSection",
+      "signature": null
+    },
+    {
+      "id": "fang.go::type::HelpItem",
+      "name": "HelpItem",
+      "kind": "type",
+      "file": "fang.go",
+      "qualified_name": "HelpItem",
+      "signature": null
+    },
+    {
+      "id": "fang.go::type::HelpSectionsFunc",
+      "name": "HelpSectionsFunc",
+      "kind": "type",
+      "file": "fang.go",
+      "qualified_name": "HelpSectionsFunc",
+      "signature": null
+    },
+    {
+      "id": "fang.go::type::ColorSchemeFunc",
+      "name": "ColorSchemeFunc",
+      "kind": "type",
+      "file": "fang.go",
+      "qualified_name": "ColorSchemeFunc",
+      "signature": null
+    },
+    {
+      "id": "fang.go::type::settings",
+      "name": "settings",
+      "kind": "type",
+      "file": "fang.go",
+      "qualified_name": "settings",
+      "signature": null
+    },
+    {
+      "id": "fang.go::type::Option",
+      "name": "Option",
+      "kind": "type",
+      "file": "fang.go",
+      "qualified_name": "Option",
+      "signature": null
+    },
+    {
+      "id": "fang.go::function::WithoutCompletions",
+      "name": "WithoutCompletions",
+      "kind": "function",
+      "file": "fang.go",
+      "qualified_name": "WithoutCompletions",
+      "signature": "() -> Option"
+    },
+    {
+      "id": "fang.go::function::WithoutManpage",
+      "name": "WithoutManpage",
+      "kind": "function",
+      "file": "fang.go",
+      "qualified_name": "WithoutManpage",
+      "signature": "() -> Option"
+    },
+    {
+      "id": "fang.go::function::WithColorSchemeFunc",
+      "name": "WithColorSchemeFunc",
+      "kind": "function",
+      "file": "fang.go",
+      "qualified_name": "WithColorSchemeFunc",
+      "signature": "(ColorSchemeFunc cs) -> Option"
+    },
+    {
+      "id": "fang.go::function::WithTheme",
+      "name": "WithTheme",
+      "kind": "function",
+      "file": "fang.go",
+      "qualified_name": "WithTheme",
+      "signature": "(ColorScheme theme) -> Option"
+    },
+    {
+      "id": "fang.go::function::WithVersion",
+      "name": "WithVersion",
+      "kind": "function",
+      "file": "fang.go",
+      "qualified_name": "WithVersion",
+      "signature": "(string version) -> Option"
+    },
+    {
+      "id": "fang.go::function::WithoutVersion",
+      "name": "WithoutVersion",
+      "kind": "function",
+      "file": "fang.go",
+      "qualified_name": "WithoutVersion",
+      "signature": "() -> Option"
+    },
+    {
+      "id": "fang.go::function::WithCommit",
+      "name": "WithCommit",
+      "kind": "function",
+      "file": "fang.go",
+      "qualified_name": "WithCommit",
+      "signature": "(string commit) -> Option"
+    },
+    {
+      "id": "fang.go::function::WithErrorHandler",
+      "name": "WithErrorHandler",
+      "kind": "function",
+      "file": "fang.go",
+      "qualified_name": "WithErrorHandler",
+      "signature": "(ErrorHandler handler) -> Option"
+    },
+    {
+      "id": "fang.go::function::WithHelpSections",
+      "name": "WithHelpSections",
+      "kind": "function",
+      "file": "fang.go",
+      "qualified_name": "WithHelpSections",
+      "signature": "(HelpSectionsFunc fn) -> Option"
+    },
+    {
+      "id": "fang.go::function::WithNotifySignal",
+      "name": "WithNotifySignal",
+      "kind": "function",
+      "file": "fang.go",
+      "qualified_name": "WithNotifySignal",
+      "signature": "(os.Signal signals) -> Option"
+    },
+    {
+      "id": "fang.go::function::Execute",
+      "name": "Execute",
+      "kind": "function",
+      "file": "fang.go",
+      "qualified_name": "Execute",
+      "signature": "(context.Context ctx, *cobra.Command root, Option options) -> error"
+    },
+    {
+      "id": "fang.go::constant::nushellCompletion",
+      "name": "nushellCompletion",
+      "kind": "constant",
+      "file": "fang.go",
+      "qualified_name": "nushellCompletion",
+      "signature": null
+    },
+    {
+      "id": "fang.go::function::addNushellCompletion",
+      "name": "addNushellCompletion",
+      "kind": "function",
+      "file": "fang.go",
+      "qualified_name": "addNushellCompletion",
+      "signature": "(*cobra.Command root)"
+    },
+    {
+      "id": "fang.go::function::buildVersion",
+      "name": "buildVersion",
+      "kind": "function",
+      "file": "fang.go",
+      "qualified_name": "buildVersion",
+      "signature": "(settings opts) -> string"
+    },
+    {
+      "id": "fang.go::function::getKey",
+      "name": "getKey",
+      "kind": "function",
+      "file": "fang.go",
+      "qualified_name": "getKey",
+      "signature": "(*debug.BuildInfo info, string key) -> string"
+    },
+    {
+      "id": "fang_other.go::function::enableVirtualTerminalProcessing",
+      "name": "enableVirtualTerminalProcessing",
+      "kind": "function",
+      "file": "fang_other.go",
+      "qualified_name": "enableVirtualTerminalProcessing",
+      "signature": "(io.Writer _) -> error"
+    },
+    {
+      "id": "fang_test.go::function::TestSetup",
+      "name": "TestSetup",
+      "kind": "function",
+      "file": "fang_test.go",
+      "qualified_name": "TestSetup",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "fang_test.go::function::exercise",
+      "name": "exercise",
+      "kind": "function",
+      "file": "fang_test.go",
+      "qualified_name": "exercise",
+      "signature": "(*testing.T t, func() *cobra.Command mkroot, fang.Option options)"
+    },
+    {
+      "id": "fang_test.go::function::doExercise",
+      "name": "doExercise",
+      "kind": "function",
+      "file": "fang_test.go",
+      "qualified_name": "doExercise",
+      "signature": "(*testing.T t, func() *cobra.Command mkroot, []string args, func(t *testing.T, err error, stdout, stderr bytes.Buffer) assert, fang.Option options)"
+    },
+    {
+      "id": "fang_test.go::function::toMkroot",
+      "name": "toMkroot",
+      "kind": "function",
+      "file": "fang_test.go",
+      "qualified_name": "toMkroot",
+      "signature": "(*cobra.Command c) -> func() *cobra.Command"
+    },
+    {
+      "id": "fang_test.go::function::assertNoError",
+      "name": "assertNoError",
+      "kind": "function",
+      "file": "fang_test.go",
+      "qualified_name": "assertNoError",
+      "signature": "(*testing.T t, error err, bytes.Buffer stdout, bytes.Buffer stderr)"
+    },
+    {
+      "id": "fang_test.go::function::assertError",
+      "name": "assertError",
+      "kind": "function",
+      "file": "fang_test.go",
+      "qualified_name": "assertError",
+      "signature": "(*testing.T t, error err, bytes.Buffer stdout, bytes.Buffer stderr)"
+    },
+    {
+      "id": "fang_windows.go::function::enableVirtualTerminalProcessing",
+      "name": "enableVirtualTerminalProcessing",
+      "kind": "function",
+      "file": "fang_windows.go",
+      "qualified_name": "enableVirtualTerminalProcessing",
+      "signature": "(io.Writer w) -> error"
+    },
+    {
+      "id": "help.go::constant::minSpace",
+      "name": "minSpace",
+      "kind": "constant",
+      "file": "help.go",
+      "qualified_name": "minSpace",
+      "signature": null
+    },
+    {
+      "id": "help.go::constant::shortPad",
+      "name": "shortPad",
+      "kind": "constant",
+      "file": "help.go",
+      "qualified_name": "shortPad",
+      "signature": null
+    },
+    {
+      "id": "help.go::constant::longPad",
+      "name": "longPad",
+      "kind": "constant",
+      "file": "help.go",
+      "qualified_name": "longPad",
+      "signature": null
+    },
+    {
+      "id": "help.go::function::helpFn",
+      "name": "helpFn",
+      "kind": "function",
+      "file": "help.go",
+      "qualified_name": "helpFn",
+      "signature": "(*cobra.Command c, *colorprofile.Writer w, Styles styles, HelpSectionsFunc sectionsFn)"
+    },
+    {
+      "id": "help.go::function::DefaultErrorHandler",
+      "name": "DefaultErrorHandler",
+      "kind": "function",
+      "file": "help.go",
+      "qualified_name": "DefaultErrorHandler",
+      "signature": "(io.Writer w, Styles styles, error err)"
+    },
+    {
+      "id": "help.go::function::isUsageError",
+      "name": "isUsageError",
+      "kind": "function",
+      "file": "help.go",
+      "qualified_name": "isUsageError",
+      "signature": "(error err) -> bool"
+    },
+    {
+      "id": "help.go::function::writeLongShort",
+      "name": "writeLongShort",
+      "kind": "function",
+      "file": "help.go",
+      "qualified_name": "writeLongShort",
+      "signature": "(*colorprofile.Writer w, Styles styles, string longShort)"
+    },
+    {
+      "id": "help.go::function::styleUsage",
+      "name": "styleUsage",
+      "kind": "function",
+      "file": "help.go",
+      "qualified_name": "styleUsage",
+      "signature": "(*cobra.Command c, Program styles, bool complete) -> string"
+    },
+    {
+      "id": "help.go::function::usageWords",
+      "name": "usageWords",
+      "kind": "function",
+      "file": "help.go",
+      "qualified_name": "usageWords",
+      "signature": "(string u) -> []string"
+    },
+    {
+      "id": "help.go::function::isBracketed",
+      "name": "isBracketed",
+      "kind": "function",
+      "file": "help.go",
+      "qualified_name": "isBracketed",
+      "signature": "(string word) -> bool"
+    },
+    {
+      "id": "help.go::function::styleExamples",
+      "name": "styleExamples",
+      "kind": "function",
+      "file": "help.go",
+      "qualified_name": "styleExamples",
+      "signature": "(*cobra.Command c, Styles styles) -> []string"
+    },
+    {
+      "id": "help.go::function::styleExample",
+      "name": "styleExample",
+      "kind": "function",
+      "file": "help.go",
+      "qualified_name": "styleExample",
+      "signature": "(*cobra.Command c, string line, bool indent, Codeblock styles) -> string"
+    },
+    {
+      "id": "help.go::function::evalFlags",
+      "name": "evalFlags",
+      "kind": "function",
+      "file": "help.go",
+      "qualified_name": "evalFlags",
+      "signature": "(*cobra.Command c, Styles styles) -> (map[string]string, []string)"
+    },
+    {
+      "id": "help.go::function::evalCmds",
+      "name": "evalCmds",
+      "kind": "function",
+      "file": "help.go",
+      "qualified_name": "evalCmds",
+      "signature": "(*cobra.Command c, Styles styles) -> (map[string](map[string]string), []string)"
+    },
+    {
+      "id": "help.go::function::evalHelpTopics",
+      "name": "evalHelpTopics",
+      "kind": "function",
+      "file": "help.go",
+      "qualified_name": "evalHelpTopics",
+      "signature": "(*cobra.Command c, Styles styles) -> (map[string]string, []string)"
+    },
+    {
+      "id": "help.go::function::evalGroups",
+      "name": "evalGroups",
+      "kind": "function",
+      "file": "help.go",
+      "qualified_name": "evalGroups",
+      "signature": "(*cobra.Command c) -> (map[string]string, []string)"
+    },
+    {
+      "id": "help.go::function::renderGroup",
+      "name": "renderGroup",
+      "kind": "function",
+      "file": "help.go",
+      "qualified_name": "renderGroup",
+      "signature": "(io.Writer w, Styles styles, int space, string name, iter.Seq2[string, string] items)"
+    },
+    {
+      "id": "help.go::function::calculateSpace",
+      "name": "calculateSpace",
+      "kind": "function",
+      "file": "help.go",
+      "qualified_name": "calculateSpace",
+      "signature": "([]string keys) -> int"
+    },
+    {
+      "id": "help.go::function::isSubCommand",
+      "name": "isSubCommand",
+      "kind": "function",
+      "file": "help.go",
+      "qualified_name": "isSubCommand",
+      "signature": "(*cobra.Command c, []string args, string word) -> bool"
+    },
+    {
+      "id": "help.go::function::isRedirect",
+      "name": "isRedirect",
+      "kind": "function",
+      "file": "help.go",
+      "qualified_name": "isRedirect",
+      "signature": "(string s) -> bool"
+    },
+    {
+      "id": "help_topics_test.go::function::TestAdditionalHelpTopics",
+      "name": "TestAdditionalHelpTopics",
+      "kind": "function",
+      "file": "help_topics_test.go",
+      "qualified_name": "TestAdditionalHelpTopics",
+      "signature": "(*testing.T t)"
+    },
+    {
+      "id": "theme.go::type::ColorScheme",
+      "name": "ColorScheme",
+      "kind": "type",
+      "file": "theme.go",
+      "qualified_name": "ColorScheme",
+      "signature": null
+    },
+    {
+      "id": "theme.go::function::DefaultTheme",
+      "name": "DefaultTheme",
+      "kind": "function",
+      "file": "theme.go",
+      "qualified_name": "DefaultTheme",
+      "signature": "(bool isDark) -> ColorScheme"
+    },
+    {
+      "id": "theme.go::function::DefaultColorScheme",
+      "name": "DefaultColorScheme",
+      "kind": "function",
+      "file": "theme.go",
+      "qualified_name": "DefaultColorScheme",
+      "signature": "(lipgloss.LightDarkFunc c) -> ColorScheme"
+    },
+    {
+      "id": "theme.go::function::AnsiColorScheme",
+      "name": "AnsiColorScheme",
+      "kind": "function",
+      "file": "theme.go",
+      "qualified_name": "AnsiColorScheme",
+      "signature": "(lipgloss.LightDarkFunc c) -> ColorScheme"
+    },
+    {
+      "id": "theme.go::type::Styles",
+      "name": "Styles",
+      "kind": "type",
+      "file": "theme.go",
+      "qualified_name": "Styles",
+      "signature": null
+    },
+    {
+      "id": "theme.go::type::Codeblock",
+      "name": "Codeblock",
+      "kind": "type",
+      "file": "theme.go",
+      "qualified_name": "Codeblock",
+      "signature": null
+    },
+    {
+      "id": "theme.go::type::Program",
+      "name": "Program",
+      "kind": "type",
+      "file": "theme.go",
+      "qualified_name": "Program",
+      "signature": null
+    },
+    {
+      "id": "theme.go::function::mustColorscheme",
+      "name": "mustColorscheme",
+      "kind": "function",
+      "file": "theme.go",
+      "qualified_name": "mustColorscheme",
+      "signature": "(func(lipgloss.LightDarkFunc) ColorScheme cs) -> ColorScheme"
+    },
+    {
+      "id": "theme.go::function::makeStyles",
+      "name": "makeStyles",
+      "kind": "function",
+      "file": "theme.go",
+      "qualified_name": "makeStyles",
+      "signature": "(ColorScheme cs) -> Styles"
+    },
+    {
+      "id": "theme.go::function::titleFirstWord",
+      "name": "titleFirstWord",
+      "kind": "function",
+      "file": "theme.go",
+      "qualified_name": "titleFirstWord",
+      "signature": "(string s) -> string"
+    },
+    {
+      "id": "theme_test.go::function::TestTitleFirstWord",
+      "name": "TestTitleFirstWord",
+      "kind": "function",
+      "file": "theme_test.go",
+      "qualified_name": "TestTitleFirstWord",
+      "signature": "(*testing.T t)"
+    }
+  ],
+  "contains": []
+}

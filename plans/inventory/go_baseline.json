@@ -1,0 +1,1348 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "source_revision": "f7b70efb6ad49e553a6a293da747238de470d79d",
+    "source_manifest_sha256": "621d45856dc7406e3ccf4cad23e178ab0ec7fcce3017b33deb947110dd4690c9",
+    "parser_mode": "tree-sitter",
+    "parser_version": "15",
+    "tool": "porting",
+    "tool_version": "1"
+  },
+  "scope": {
+    "include_paths": [
+      "."
+    ],
+    "exclude_patterns": [
+      "**/*_test.go",
+      "example/**"
+    ]
+  },
+  "kinds": [
+    "constant",
+    "constructor",
+    "function",
+    "interface",
+    "macro",
+    "method",
+    "namespace",
+    "test",
+    "type"
+  ],
+  "rows": [
+    {
+      "id": "fang.go::constant::nushellCompletion",
+      "subject": {
+        "kind": "constant",
+        "name": "nushellCompletion"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as the NUSHELL_COMPLETION_TEMPLATE compatibility template; nushell golden matches byte-for-byte."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/completion.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::constant::shaLen",
+      "subject": {
+        "kind": "constant",
+        "name": "shaLen"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang::SHA_LEN and used by build_version."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/help.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/fang/runner.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_extra_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::function::Execute",
+      "subject": {
+        "kind": "function",
+        "name": "Execute"
+      },
+      "decision": {
+        "recorded_status": "intentional_divergence",
+        "notes": "Fang.execute takes a Cling::Command without Go context.Context; signal context cancellation and Cling's command execution model are documented in docs/divergences.md."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/runner.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_extra_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/divergences.md",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::function::WithColorSchemeFunc",
+      "subject": {
+        "kind": "function",
+        "name": "WithColorSchemeFunc"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.with_color_scheme_func."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::function::WithCommit",
+      "subject": {
+        "kind": "function",
+        "name": "WithCommit"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.with_commit."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::function::WithErrorHandler",
+      "subject": {
+        "kind": "function",
+        "name": "WithErrorHandler"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.with_error_handler; custom error handler golden passes."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::function::WithHelpSections",
+      "subject": {
+        "kind": "function",
+        "name": "WithHelpSections"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.with_help_sections; help sections golden passes."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::function::WithNotifySignal",
+      "subject": {
+        "kind": "function",
+        "name": "WithNotifySignal"
+      },
+      "decision": {
+        "recorded_status": "intentional_divergence",
+        "notes": "Option is accepted and stored, but Crystal/Cling has no context.Context to cancel; documented in docs/divergences.md."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/divergences.md",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::function::WithTheme",
+      "subject": {
+        "kind": "function",
+        "name": "WithTheme"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as deprecated Fang.with_theme."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_extra_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::function::WithVersion",
+      "subject": {
+        "kind": "function",
+        "name": "WithVersion"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.with_version."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::function::WithoutCompletions",
+      "subject": {
+        "kind": "function",
+        "name": "WithoutCompletions"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.without_completions."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::function::WithoutManpage",
+      "subject": {
+        "kind": "function",
+        "name": "WithoutManpage"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.without_manpage."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::function::WithoutVersion",
+      "subject": {
+        "kind": "function",
+        "name": "WithoutVersion"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.without_version."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::function::addNushellCompletion",
+      "subject": {
+        "kind": "function",
+        "name": "addNushellCompletion"
+      },
+      "decision": {
+        "recorded_status": "intentional_divergence",
+        "notes": "Installs the default completion command and nushell script; Cling has no Cobra shell script generators so bash/zsh/fish/powershell use interoperable scripts, documented in docs/divergences.md."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/completion.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_extra_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/divergences.md",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::function::buildVersion",
+      "subject": {
+        "kind": "function",
+        "name": "buildVersion"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.build_version with Crystal's unknown (built from source) fallback."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/runner.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_extra_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::function::getKey",
+      "subject": {
+        "kind": "function",
+        "name": "getKey"
+      },
+      "decision": {
+        "recorded_status": "intentional_divergence",
+        "notes": "Go debug.BuildInfo has no Crystal equivalent; build_version uses fang's fallback and explicit WithVersion/WithCommit, documented in docs/divergences.md."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/runner.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/divergences.md",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::type::ColorSchemeFunc",
+      "subject": {
+        "kind": "type",
+        "name": "ColorSchemeFunc"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang::ColorSchemeFunc alias."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/fang/theme.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_extra_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::type::ErrorHandler",
+      "subject": {
+        "kind": "type",
+        "name": "ErrorHandler"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang::ErrorHandler Proc alias."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/fang/error.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::type::HelpItem",
+      "subject": {
+        "kind": "type",
+        "name": "HelpItem"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang::HelpItem."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::type::HelpSection",
+      "subject": {
+        "kind": "type",
+        "name": "HelpSection"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang::HelpSection."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::type::HelpSectionsFunc",
+      "subject": {
+        "kind": "type",
+        "name": "HelpSectionsFunc"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang::HelpSectionsFunc Proc alias."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::type::Option",
+      "subject": {
+        "kind": "type",
+        "name": "Option"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang::Option with constructor helpers."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_extra_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang.go::type::settings",
+      "subject": {
+        "kind": "type",
+        "name": "settings"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang::Settings."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/options.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang_other.go::function::enableVirtualTerminalProcessing",
+      "subject": {
+        "kind": "function",
+        "name": "enableVirtualTerminalProcessing"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as the non-Windows no-op Fang.enable_virtual_terminal_processing."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/writer.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "fang_windows.go::function::enableVirtualTerminalProcessing",
+      "subject": {
+        "kind": "function",
+        "name": "enableVirtualTerminalProcessing"
+      },
+      "decision": {
+        "recorded_status": "intentional_divergence",
+        "notes": "Crystal port keeps the callable no-op hook; Windows console mode binding is not linked, documented in docs/divergences.md."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/writer.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "documentation",
+          "locator": "docs/divergences.md",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "help.go::constant::longPad",
+      "subject": {
+        "kind": "constant",
+        "name": "longPad"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang::LONG_PAD."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/help.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "help.go::constant::minSpace",
+      "subject": {
+        "kind": "constant",
+        "name": "minSpace"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang::MIN_SPACE."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/help.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "help.go::constant::shortPad",
+      "subject": {
+        "kind": "constant",
+        "name": "shortPad"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang::SHORT_PAD."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/help.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "help.go::function::DefaultErrorHandler",
+      "subject": {
+        "kind": "function",
+        "name": "DefaultErrorHandler"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.default_error_handler; error goldens match."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/error.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "help.go::function::calculateSpace",
+      "subject": {
+        "kind": "function",
+        "name": "calculateSpace"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.calculate_space."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/help.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "help.go::function::evalCmds",
+      "subject": {
+        "kind": "function",
+        "name": "evalCmds"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.eval_cmds."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/help.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "help.go::function::evalFlags",
+      "subject": {
+        "kind": "function",
+        "name": "evalFlags"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.eval_flags; multiline/default flag goldens match."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/help.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "help.go::function::evalGroups",
+      "subject": {
+        "kind": "function",
+        "name": "evalGroups"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.eval_groups."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/help.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "help.go::function::evalHelpTopics",
+      "subject": {
+        "kind": "function",
+        "name": "evalHelpTopics"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.eval_help_topics; additional-help-topics golden matches."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/help.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "help.go::function::helpFn",
+      "subject": {
+        "kind": "function",
+        "name": "helpFn"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.help_fn; all help goldens match."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/help.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "help.go::function::isBracketed",
+      "subject": {
+        "kind": "function",
+        "name": "isBracketed"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.is_bracketed."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/help.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "help.go::function::isRedirect",
+      "subject": {
+        "kind": "function",
+        "name": "isRedirect"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.is_redirect."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/help.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "help.go::function::isSubCommand",
+      "subject": {
+        "kind": "function",
+        "name": "isSubCommand"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Cling::Command#fang_is_subcommand? used by style_example."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/command.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "implementation",
+          "locator": "src/fang/help.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "help.go::function::isUsageError",
+      "subject": {
+        "kind": "function",
+        "name": "isUsageError"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.is_usage_error."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/error.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "help.go::function::renderGroup",
+      "subject": {
+        "kind": "function",
+        "name": "renderGroup"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.render_group."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/help.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "help.go::function::styleExample",
+      "subject": {
+        "kind": "function",
+        "name": "styleExample"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.style_example; examples golden matches."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/help.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "help.go::function::styleExamples",
+      "subject": {
+        "kind": "function",
+        "name": "styleExamples"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.style_examples."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/help.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "help.go::function::styleUsage",
+      "subject": {
+        "kind": "function",
+        "name": "styleUsage"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.style_usage."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/help.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "help.go::function::usageWords",
+      "subject": {
+        "kind": "function",
+        "name": "usageWords"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.usage_words."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/help.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "help.go::function::writeLongShort",
+      "subject": {
+        "kind": "function",
+        "name": "writeLongShort"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.write_long_short."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/help.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "theme.go::function::AnsiColorScheme",
+      "subject": {
+        "kind": "function",
+        "name": "AnsiColorScheme"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.ansi_color_scheme."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/theme.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_extra_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "theme.go::function::DefaultColorScheme",
+      "subject": {
+        "kind": "function",
+        "name": "DefaultColorScheme"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.default_color_scheme with the tone palette."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/theme.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_extra_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "theme.go::function::DefaultTheme",
+      "subject": {
+        "kind": "function",
+        "name": "DefaultTheme"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as deprecated Fang.default_theme."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/theme.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_extra_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "theme.go::function::makeStyles",
+      "subject": {
+        "kind": "function",
+        "name": "makeStyles"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.make_styles."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/theme.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_extra_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "theme.go::function::mustColorscheme",
+      "subject": {
+        "kind": "function",
+        "name": "mustColorscheme"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.must_colorscheme."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/theme.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_extra_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "theme.go::function::titleFirstWord",
+      "subject": {
+        "kind": "function",
+        "name": "titleFirstWord"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang.title_first_word using Crystal String#capitalize through a compatibility layer; all upstream title cases pass."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/theme.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "theme.go::type::Codeblock",
+      "subject": {
+        "kind": "type",
+        "name": "Codeblock"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang::Codeblock."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/theme.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "theme.go::type::ColorScheme",
+      "subject": {
+        "kind": "type",
+        "name": "ColorScheme"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang::ColorScheme."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/theme.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_extra_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "theme.go::type::Program",
+      "subject": {
+        "kind": "type",
+        "name": "Program"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang::Program."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/theme.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    },
+    {
+      "id": "theme.go::type::Styles",
+      "subject": {
+        "kind": "type",
+        "name": "Styles"
+      },
+      "decision": {
+        "recorded_status": "partial",
+        "notes": "Ported as Fang::Styles."
+      },
+      "references": [
+        {
+          "role": "implementation",
+          "locator": "src/fang/theme.cr",
+          "scheme": "path"
+        },
+        {
+          "role": "test",
+          "locator": "spec/fang_spec.cr",
+          "scheme": "path"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+
+  Short help                                 
+         
+  USAGE  
+         
+    simple [command] [--flags]  
+            
+  COMMANDS  
+            
+    completion [command]  Generate the autocompletion script for the specified shell
+    help [command]        Help about any command
+         
+  FLAGS  
+         
+    -h --help             Help for simple
+    -v --version          Version for simple
+                          
+  ADDITIONAL HELP TOPICS  
+                          
+    sub-cmd               A sub command
+    sub-cmd-2             A sub command
+    sub-cmd-3             A sub command
+

@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "store": "project",
+  "seed": "plans/inventory/go_baseline.json",
+  "completion": false
+}

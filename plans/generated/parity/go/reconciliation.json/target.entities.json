@@ -1,0 +1,1990 @@
+{
+  "version": 1,
+  "entities": [
+    {
+      "id": "src/fang.cr::namespace::Fang",
+      "name": "Fang",
+      "kind": "namespace",
+      "file": "src/fang.cr",
+      "qualified_name": "Fang",
+      "signature": null
+    },
+    {
+      "id": "src/fang.cr::constant::Fang.VERSION",
+      "name": "VERSION",
+      "kind": "constant",
+      "file": "src/fang.cr",
+      "qualified_name": "Fang.VERSION",
+      "signature": null
+    },
+    {
+      "id": "src/fang/command.cr::type::Cling::Command",
+      "name": "Cling::Command",
+      "kind": "type",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command",
+      "signature": null
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.use",
+      "name": "use",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.use",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.use=",
+      "name": "use=",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.use=",
+      "signature": "(String value)"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_name",
+      "name": "fang_name",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_name",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_display_name",
+      "name": "fang_display_name",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_display_name",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_runnable?",
+      "name": "fang_runnable?",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_runnable?",
+      "signature": "() -> Bool"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_root",
+      "name": "fang_root",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_root",
+      "signature": "() -> Cling::Command"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_command_path",
+      "name": "fang_command_path",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_command_path",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_use_line",
+      "name": "fang_use_line",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_use_line",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_commands",
+      "name": "fang_commands",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_commands",
+      "signature": "() -> Array(Cling::Command)"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_children_without",
+      "name": "fang_children_without",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_children_without",
+      "signature": "(String name) -> Array(Cling::Command)"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_remove_command",
+      "name": "fang_remove_command",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_remove_command",
+      "signature": "(Cling::Command command) -> Nil"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_add_group",
+      "name": "fang_add_group",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_add_group",
+      "signature": "(String id, String title) -> Nil"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_groups",
+      "name": "fang_groups",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_groups",
+      "signature": "() -> Array(Tuple(String, String))"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_persistent_options",
+      "name": "fang_persistent_options",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_persistent_options",
+      "signature": "() -> Hash(String, Cling::Option)"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.add_flag",
+      "name": "add_flag",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.add_flag",
+      "signature": "(String long, Char? short, String? description, Cling::Option::Type type, Cling::Value::Type default, Bool hidden, Bool required, Bool persistent) -> Cling::Option"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.build_flag",
+      "name": "build_flag",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.build_flag",
+      "signature": "(String long, Char? short, String? description, Cling::Option::Type type, Cling::Value::Type default, Bool hidden, Bool required) -> Cling::Option"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_persistent_flag",
+      "name": "fang_persistent_flag",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_persistent_flag",
+      "signature": "(String long, Char? short, String? description, Cling::Option::Type type, Cling::Value::Type default, Bool hidden, Bool required) -> Cling::Option"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_all_options",
+      "name": "fang_all_options",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_all_options",
+      "signature": "() -> Hash(String, Cling::Option)"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_sorted_options",
+      "name": "fang_sorted_options",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_sorted_options",
+      "signature": "() -> Array(Cling::Option)"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_find_long_option",
+      "name": "fang_find_long_option",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_find_long_option",
+      "signature": "(String name) -> Cling::Option?"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_find_short_option",
+      "name": "fang_find_short_option",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_find_short_option",
+      "signature": "(Char ch) -> Cling::Option?"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_has_available_flags?",
+      "name": "fang_has_available_flags?",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_has_available_flags?",
+      "signature": "() -> Bool"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_has_literal_flags?",
+      "name": "fang_has_literal_flags?",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_has_literal_flags?",
+      "signature": "() -> Bool"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_has_available_subcommands?",
+      "name": "fang_has_available_subcommands?",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_has_available_subcommands?",
+      "signature": "() -> Bool"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_available_command?",
+      "name": "fang_available_command?",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_available_command?",
+      "signature": "() -> Bool"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_additional_help_topic?",
+      "name": "fang_additional_help_topic?",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_additional_help_topic?",
+      "signature": "() -> Bool"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_traverse",
+      "name": "fang_traverse",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_traverse",
+      "signature": "(Array(String) args) -> Cling::Command"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_is_subcommand?",
+      "name": "fang_is_subcommand?",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_is_subcommand?",
+      "signature": "(Array(String) args, String word) -> Bool"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_stdout",
+      "name": "fang_stdout",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_stdout",
+      "signature": "() -> IO"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_stderr",
+      "name": "fang_stderr",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_stderr",
+      "signature": "() -> IO"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_stdin",
+      "name": "fang_stdin",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_stdin",
+      "signature": "() -> IO"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_out",
+      "name": "fang_out",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_out",
+      "signature": "() -> IO"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_err",
+      "name": "fang_err",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_err",
+      "signature": "() -> IO"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_write_out",
+      "name": "fang_write_out",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_write_out",
+      "signature": "(String text) -> Nil"
+    },
+    {
+      "id": "src/fang/command.cr::method::Cling::Command.fang_write_err",
+      "name": "fang_write_err",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Cling::Command.fang_write_err",
+      "signature": "(String text) -> Nil"
+    },
+    {
+      "id": "src/fang/command.cr::namespace::Fang",
+      "name": "Fang",
+      "kind": "namespace",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Fang",
+      "signature": null
+    },
+    {
+      "id": "src/fang/command.cr::type::Fang.Command",
+      "name": "Command",
+      "kind": "type",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Fang.Command",
+      "signature": null
+    },
+    {
+      "id": "src/fang/command.cr::method::Fang.Command.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Fang.Command.initialize",
+      "signature": "(String name, String? use, String? short, String? long, String? example, Bool hidden, Enumerable(String)? aliases, String? group_id, Bool? runnable, Proc(Cling::Command, Cling::Arguments, Cling::Options, Nil)? run_block)"
+    },
+    {
+      "id": "src/fang/command.cr::method::Fang.Command.create",
+      "name": "create",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Fang.Command.create",
+      "signature": "(String name, String? use, String? short, String? long, String? example, Bool hidden, Enumerable(String)? aliases, String? group_id) -> Command"
+    },
+    {
+      "id": "src/fang/command.cr::method::Fang.Command.setup",
+      "name": "setup",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Fang.Command.setup",
+      "signature": "() -> Nil"
+    },
+    {
+      "id": "src/fang/command.cr::method::Fang.Command.run",
+      "name": "run",
+      "kind": "method",
+      "file": "src/fang/command.cr",
+      "qualified_name": "Fang.Command.run",
+      "signature": "(Cling::Arguments arguments, Cling::Options options) -> Nil"
+    },
+    {
+      "id": "src/fang/completion.cr::namespace::Fang",
+      "name": "Fang",
+      "kind": "namespace",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang",
+      "signature": null
+    },
+    {
+      "id": "src/fang/completion.cr::constant::Fang.COMPLETION_CMD_NAME",
+      "name": "COMPLETION_CMD_NAME",
+      "kind": "constant",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.COMPLETION_CMD_NAME",
+      "signature": null
+    },
+    {
+      "id": "src/fang/completion.cr::constant::Fang.SHELL_COMP_REQUEST_CMD",
+      "name": "SHELL_COMP_REQUEST_CMD",
+      "kind": "constant",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.SHELL_COMP_REQUEST_CMD",
+      "signature": null
+    },
+    {
+      "id": "src/fang/completion.cr::constant::Fang.SHELL_COMP_NO_DESC_REQUEST_CMD",
+      "name": "SHELL_COMP_NO_DESC_REQUEST_CMD",
+      "kind": "constant",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.SHELL_COMP_NO_DESC_REQUEST_CMD",
+      "signature": null
+    },
+    {
+      "id": "src/fang/completion.cr::constant::Fang.COMPLETION_NO_DESC_FLAG_NAME",
+      "name": "COMPLETION_NO_DESC_FLAG_NAME",
+      "kind": "constant",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.COMPLETION_NO_DESC_FLAG_NAME",
+      "signature": null
+    },
+    {
+      "id": "src/fang/completion.cr::constant::Fang.COMPLETION_NO_DESC_FLAG_DESC",
+      "name": "COMPLETION_NO_DESC_FLAG_DESC",
+      "kind": "constant",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.COMPLETION_NO_DESC_FLAG_DESC",
+      "signature": null
+    },
+    {
+      "id": "src/fang/completion.cr::constant::Fang.NUSHELL_COMPLETION_TEMPLATE",
+      "name": "NUSHELL_COMPLETION_TEMPLATE",
+      "kind": "constant",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.NUSHELL_COMPLETION_TEMPLATE",
+      "signature": null
+    },
+    {
+      "id": "src/fang/completion.cr::method::Fang.nushell_completion_script",
+      "name": "nushell_completion_script",
+      "kind": "method",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.nushell_completion_script",
+      "signature": "(String name, String req) -> String"
+    },
+    {
+      "id": "src/fang/completion.cr::method::Fang.completion_long",
+      "name": "completion_long",
+      "kind": "method",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.completion_long",
+      "signature": "(String name) -> String"
+    },
+    {
+      "id": "src/fang/completion.cr::method::Fang.bash_completion_long",
+      "name": "bash_completion_long",
+      "kind": "method",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.bash_completion_long",
+      "signature": "(String name) -> String"
+    },
+    {
+      "id": "src/fang/completion.cr::method::Fang.zsh_completion_long",
+      "name": "zsh_completion_long",
+      "kind": "method",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.zsh_completion_long",
+      "signature": "(String name) -> String"
+    },
+    {
+      "id": "src/fang/completion.cr::method::Fang.fish_completion_long",
+      "name": "fish_completion_long",
+      "kind": "method",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.fish_completion_long",
+      "signature": "(String name) -> String"
+    },
+    {
+      "id": "src/fang/completion.cr::method::Fang.powershell_completion_long",
+      "name": "powershell_completion_long",
+      "kind": "method",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.powershell_completion_long",
+      "signature": "(String name) -> String"
+    },
+    {
+      "id": "src/fang/completion.cr::method::Fang.nushell_completion_long",
+      "name": "nushell_completion_long",
+      "kind": "method",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.nushell_completion_long",
+      "signature": "(String name) -> String"
+    },
+    {
+      "id": "src/fang/completion.cr::method::Fang.add_nushell_completion",
+      "name": "add_nushell_completion",
+      "kind": "method",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.add_nushell_completion",
+      "signature": "(Cling::Command root, Array(String) args) -> Nil"
+    },
+    {
+      "id": "src/fang/completion.cr::method::Fang.init_default_completion_cmd",
+      "name": "init_default_completion_cmd",
+      "kind": "method",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.init_default_completion_cmd",
+      "signature": "(Cling::Command root, Array(String) args) -> Nil"
+    },
+    {
+      "id": "src/fang/completion.cr::method::Fang.completion_no_desc?",
+      "name": "completion_no_desc?",
+      "kind": "method",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.completion_no_desc?",
+      "signature": "(Bool no_desc, Cling::Options options) -> Bool"
+    },
+    {
+      "id": "src/fang/completion.cr::method::Fang.completion_request_cmd",
+      "name": "completion_request_cmd",
+      "kind": "method",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.completion_request_cmd",
+      "signature": "(Bool include_desc) -> String"
+    },
+    {
+      "id": "src/fang/completion.cr::method::Fang.bash_completion_script",
+      "name": "bash_completion_script",
+      "kind": "method",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.bash_completion_script",
+      "signature": "(String name, Bool include_desc) -> String"
+    },
+    {
+      "id": "src/fang/completion.cr::method::Fang.zsh_completion_script",
+      "name": "zsh_completion_script",
+      "kind": "method",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.zsh_completion_script",
+      "signature": "(String name, Bool include_desc) -> String"
+    },
+    {
+      "id": "src/fang/completion.cr::method::Fang.fish_completion_script",
+      "name": "fish_completion_script",
+      "kind": "method",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.fish_completion_script",
+      "signature": "(String name, Bool include_desc) -> String"
+    },
+    {
+      "id": "src/fang/completion.cr::method::Fang.powershell_completion_script",
+      "name": "powershell_completion_script",
+      "kind": "method",
+      "file": "src/fang/completion.cr",
+      "qualified_name": "Fang.powershell_completion_script",
+      "signature": "(String name, Bool include_desc) -> String"
+    },
+    {
+      "id": "src/fang/error.cr::namespace::Fang",
+      "name": "Fang",
+      "kind": "namespace",
+      "file": "src/fang/error.cr",
+      "qualified_name": "Fang",
+      "signature": null
+    },
+    {
+      "id": "src/fang/error.cr::method::Fang.default_error_handler",
+      "name": "default_error_handler",
+      "kind": "method",
+      "file": "src/fang/error.cr",
+      "qualified_name": "Fang.default_error_handler",
+      "signature": "(IO w, Styles styles, Exception err) -> Nil"
+    },
+    {
+      "id": "src/fang/error.cr::method::Fang.error_message",
+      "name": "error_message",
+      "kind": "method",
+      "file": "src/fang/error.cr",
+      "qualified_name": "Fang.error_message",
+      "signature": "(Exception err) -> String"
+    },
+    {
+      "id": "src/fang/error.cr::method::Fang.is_usage_error",
+      "name": "is_usage_error",
+      "kind": "method",
+      "file": "src/fang/error.cr",
+      "qualified_name": "Fang.is_usage_error",
+      "signature": "(Exception err) -> Bool"
+    },
+    {
+      "id": "src/fang/errors.cr::namespace::Fang",
+      "name": "Fang",
+      "kind": "namespace",
+      "file": "src/fang/errors.cr",
+      "qualified_name": "Fang",
+      "signature": null
+    },
+    {
+      "id": "src/fang/errors.cr::type::Fang.Error",
+      "name": "Error",
+      "kind": "type",
+      "file": "src/fang/errors.cr",
+      "qualified_name": "Fang.Error",
+      "signature": null
+    },
+    {
+      "id": "src/fang/errors.cr::type::Fang.CommandError",
+      "name": "CommandError",
+      "kind": "type",
+      "file": "src/fang/errors.cr",
+      "qualified_name": "Fang.CommandError",
+      "signature": null
+    },
+    {
+      "id": "src/fang/errors.cr::type::Fang.ExitError",
+      "name": "ExitError",
+      "kind": "type",
+      "file": "src/fang/errors.cr",
+      "qualified_name": "Fang.ExitError",
+      "signature": null
+    },
+    {
+      "id": "src/fang/errors.cr::method::Fang.ExitError.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/fang/errors.cr",
+      "qualified_name": "Fang.ExitError.initialize",
+      "signature": "(Int32 @code)"
+    },
+    {
+      "id": "src/fang/help.cr::namespace::Fang",
+      "name": "Fang",
+      "kind": "namespace",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang",
+      "signature": null
+    },
+    {
+      "id": "src/fang/help.cr::constant::Fang.SHA_LEN",
+      "name": "SHA_LEN",
+      "kind": "constant",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.SHA_LEN",
+      "signature": null
+    },
+    {
+      "id": "src/fang/help.cr::constant::Fang.MIN_SPACE",
+      "name": "MIN_SPACE",
+      "kind": "constant",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.MIN_SPACE",
+      "signature": null
+    },
+    {
+      "id": "src/fang/help.cr::constant::Fang.SHORT_PAD",
+      "name": "SHORT_PAD",
+      "kind": "constant",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.SHORT_PAD",
+      "signature": null
+    },
+    {
+      "id": "src/fang/help.cr::constant::Fang.LONG_PAD",
+      "name": "LONG_PAD",
+      "kind": "constant",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.LONG_PAD",
+      "signature": null
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.width",
+      "name": "width",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.width",
+      "signature": "() -> Int32"
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.reset_width",
+      "name": "reset_width",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.reset_width",
+      "signature": "() -> Nil"
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.compute_width",
+      "name": "compute_width",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.compute_width",
+      "signature": "() -> Int32"
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.terminal_width",
+      "name": "terminal_width",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.terminal_width",
+      "signature": "() -> Int32?"
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.stdout_is_terminal?",
+      "name": "stdout_is_terminal?",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.stdout_is_terminal?",
+      "signature": "() -> Bool"
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.help_fn",
+      "name": "help_fn",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.help_fn",
+      "signature": "(Cling::Command c, IO w, Styles styles, HelpSectionsFunc? sections_fn) -> Nil"
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.long_or_short",
+      "name": "long_or_short",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.long_or_short",
+      "signature": "(Cling::Command c) -> String"
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.write_long_short",
+      "name": "write_long_short",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.write_long_short",
+      "signature": "(IO w, Styles styles, String long_short) -> Nil"
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.style_usage",
+      "name": "style_usage",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.style_usage",
+      "signature": "(Cling::Command c, Program styles, Bool complete) -> String"
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.usage_words",
+      "name": "usage_words",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.usage_words",
+      "signature": "(String u) -> Array(String)"
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.is_bracketed",
+      "name": "is_bracketed",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.is_bracketed",
+      "signature": "(String word) -> Bool"
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.style_examples",
+      "name": "style_examples",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.style_examples",
+      "signature": "(Cling::Command c, Styles styles) -> Array(String)"
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.style_example",
+      "name": "style_example",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.style_example",
+      "signature": "(Cling::Command c, String line, Bool indent, Codeblock styles) -> String"
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.eval_flags",
+      "name": "eval_flags",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.eval_flags",
+      "signature": "(Cling::Command c, Styles styles) -> {Hash(String, String), Array(String)}"
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.eval_cmds",
+      "name": "eval_cmds",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.eval_cmds",
+      "signature": "(Cling::Command c, Styles styles) -> {Hash(String, Hash(String, String)), Array(String)}"
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.eval_help_topics",
+      "name": "eval_help_topics",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.eval_help_topics",
+      "signature": "(Cling::Command c, Styles styles) -> {Hash(String, String), Array(String)}"
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.eval_groups",
+      "name": "eval_groups",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.eval_groups",
+      "signature": "(Cling::Command c) -> {Hash(String, String), Array(String)}"
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.render_group",
+      "name": "render_group",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.render_group",
+      "signature": "(IO w, Styles styles, Int32 space, String name, Array(Tuple(String, String)) items) -> Nil"
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.calculate_space",
+      "name": "calculate_space",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.calculate_space",
+      "signature": "(Array(Array(String)) keys_groups) -> Int32"
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.redirect_prefixes",
+      "name": "redirect_prefixes",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.redirect_prefixes",
+      "signature": "() -> Array(String)"
+    },
+    {
+      "id": "src/fang/help.cr::method::Fang.is_redirect",
+      "name": "is_redirect",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Fang.is_redirect",
+      "signature": "(String s) -> Bool"
+    },
+    {
+      "id": "src/fang/help.cr::type::Cling::Option",
+      "name": "Cling::Option",
+      "kind": "type",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Cling::Option",
+      "signature": null
+    },
+    {
+      "id": "src/fang/help.cr::method::Cling::Option.fang_def_value",
+      "name": "fang_def_value",
+      "kind": "method",
+      "file": "src/fang/help.cr",
+      "qualified_name": "Cling::Option.fang_def_value",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/fang/manpage.cr::namespace::Fang",
+      "name": "Fang",
+      "kind": "namespace",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang",
+      "signature": null
+    },
+    {
+      "id": "src/fang/manpage.cr::type::Fang.RoffDocument",
+      "name": "RoffDocument",
+      "kind": "type",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.RoffDocument",
+      "signature": null
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.RoffDocument.writef",
+      "name": "writef",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.RoffDocument.writef",
+      "signature": "(String text) -> Nil"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.RoffDocument.writelnf",
+      "name": "writelnf",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.RoffDocument.writelnf",
+      "signature": "(String text) -> Nil"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.RoffDocument.heading",
+      "name": "heading",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.RoffDocument.heading",
+      "signature": "(UInt32 section, String title, String description, Time ts) -> Nil"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.RoffDocument.paragraph",
+      "name": "paragraph",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.RoffDocument.paragraph",
+      "signature": "() -> Nil"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.RoffDocument.indent",
+      "name": "indent",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.RoffDocument.indent",
+      "signature": "(Int32 n) -> Nil"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.RoffDocument.indent_end",
+      "name": "indent_end",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.RoffDocument.indent_end",
+      "signature": "() -> Nil"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.RoffDocument.tagged_paragraph",
+      "name": "tagged_paragraph",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.RoffDocument.tagged_paragraph",
+      "signature": "(Int32 indentation) -> Nil"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.RoffDocument.list",
+      "name": "list",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.RoffDocument.list",
+      "signature": "(String text) -> Nil"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.RoffDocument.section",
+      "name": "section",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.RoffDocument.section",
+      "signature": "(String text) -> Nil"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.RoffDocument.end_section",
+      "name": "end_section",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.RoffDocument.end_section",
+      "signature": "() -> Nil"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.RoffDocument.text",
+      "name": "text",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.RoffDocument.text",
+      "signature": "(String text) -> Nil"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.RoffDocument.text_bold",
+      "name": "text_bold",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.RoffDocument.text_bold",
+      "signature": "(String text) -> Nil"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.RoffDocument.text_italic",
+      "name": "text_italic",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.RoffDocument.text_italic",
+      "signature": "(String text) -> Nil"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.RoffDocument.to_s",
+      "name": "to_s",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.RoffDocument.to_s",
+      "signature": "(IO io) -> Nil"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.RoffDocument.string",
+      "name": "string",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.RoffDocument.string",
+      "signature": "() -> String"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.roff_escape_text",
+      "name": "roff_escape_text",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.roff_escape_text",
+      "signature": "(String s) -> String"
+    },
+    {
+      "id": "src/fang/manpage.cr::type::Fang.MangoCommand",
+      "name": "MangoCommand",
+      "kind": "type",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.MangoCommand",
+      "signature": null
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.MangoCommand.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.MangoCommand.initialize",
+      "signature": "(String @name, String @short, String @usage)"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.MangoCommand.add_flag",
+      "name": "add_flag",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.MangoCommand.add_flag",
+      "signature": "(MangofFlag flag) -> String?"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.MangoCommand.add_command",
+      "name": "add_command",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.MangoCommand.add_command",
+      "signature": "(MangoCommand cmd) -> String?"
+    },
+    {
+      "id": "src/fang/manpage.cr::type::Fang.MangofFlag",
+      "name": "MangofFlag",
+      "kind": "type",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.MangofFlag",
+      "signature": null
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.MangofFlag.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.MangofFlag.initialize",
+      "signature": "(String @name, String @short, String @usage, Bool @pflag)"
+    },
+    {
+      "id": "src/fang/manpage.cr::type::Fang.MangoManPage",
+      "name": "MangoManPage",
+      "kind": "type",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.MangoManPage",
+      "signature": null
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.MangoManPage.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.MangoManPage.initialize",
+      "signature": "(UInt32 @section, String title, String @description)"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.MangoManPage.with_long_description",
+      "name": "with_long_description",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.MangoManPage.with_long_description",
+      "signature": "(String desc) -> self"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.MangoManPage.with_section",
+      "name": "with_section",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.MangoManPage.with_section",
+      "signature": "(String name, String text) -> self"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.MangoManPage.build",
+      "name": "build",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.MangoManPage.build",
+      "signature": "(RoffDocument w) -> String"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.MangoManPage.build_command",
+      "name": "build_command",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.MangoManPage.build_command",
+      "signature": "(RoffDocument w, MangoCommand c) -> Nil"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.manpage_for_cobra",
+      "name": "manpage_for_cobra",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.manpage_for_cobra",
+      "signature": "(UInt32 section, Cling::Command root) -> Tuple(String, Exception?)"
+    },
+    {
+      "id": "src/fang/manpage.cr::method::Fang.add_man_command_tree",
+      "name": "add_man_command_tree",
+      "kind": "method",
+      "file": "src/fang/manpage.cr",
+      "qualified_name": "Fang.add_man_command_tree",
+      "signature": "(MangoManPage page, Cling::Command c, MangoCommand? parent) -> String?"
+    },
+    {
+      "id": "src/fang/options.cr::namespace::Fang",
+      "name": "Fang",
+      "kind": "namespace",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang",
+      "signature": null
+    },
+    {
+      "id": "src/fang/options.cr::type::Fang.HelpSection",
+      "name": "HelpSection",
+      "kind": "type",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.HelpSection",
+      "signature": null
+    },
+    {
+      "id": "src/fang/options.cr::method::Fang.HelpSection.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.HelpSection.initialize",
+      "signature": "(String @title, Array(HelpItem) @items, String @text)"
+    },
+    {
+      "id": "src/fang/options.cr::type::Fang.HelpItem",
+      "name": "HelpItem",
+      "kind": "type",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.HelpItem",
+      "signature": null
+    },
+    {
+      "id": "src/fang/options.cr::method::Fang.HelpItem.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.HelpItem.initialize",
+      "signature": "(String @name, String @description)"
+    },
+    {
+      "id": "src/fang/options.cr::type::Fang.ErrorHandler",
+      "name": "ErrorHandler",
+      "kind": "type",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.ErrorHandler",
+      "signature": null
+    },
+    {
+      "id": "src/fang/options.cr::type::Fang.HelpSectionsFunc",
+      "name": "HelpSectionsFunc",
+      "kind": "type",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.HelpSectionsFunc",
+      "signature": null
+    },
+    {
+      "id": "src/fang/options.cr::type::Fang.ColorSchemeFunc",
+      "name": "ColorSchemeFunc",
+      "kind": "type",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.ColorSchemeFunc",
+      "signature": null
+    },
+    {
+      "id": "src/fang/options.cr::type::Fang.Settings",
+      "name": "Settings",
+      "kind": "type",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.Settings",
+      "signature": null
+    },
+    {
+      "id": "src/fang/options.cr::method::Fang.Settings.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.Settings.initialize",
+      "signature": "()"
+    },
+    {
+      "id": "src/fang/options.cr::type::Fang.Option",
+      "name": "Option",
+      "kind": "type",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.Option",
+      "signature": null
+    },
+    {
+      "id": "src/fang/options.cr::method::Fang.Option.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.Option.initialize",
+      "signature": "()"
+    },
+    {
+      "id": "src/fang/options.cr::method::Fang.Option.apply",
+      "name": "apply",
+      "kind": "method",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.Option.apply",
+      "signature": "(Settings settings) -> Nil"
+    },
+    {
+      "id": "src/fang/options.cr::method::Fang.without_completions",
+      "name": "without_completions",
+      "kind": "method",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.without_completions",
+      "signature": "() -> Option"
+    },
+    {
+      "id": "src/fang/options.cr::method::Fang.without_manpage",
+      "name": "without_manpage",
+      "kind": "method",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.without_manpage",
+      "signature": "() -> Option"
+    },
+    {
+      "id": "src/fang/options.cr::method::Fang.with_color_scheme_func",
+      "name": "with_color_scheme_func",
+      "kind": "method",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.with_color_scheme_func",
+      "signature": "(ColorSchemeFunc cs) -> Option"
+    },
+    {
+      "id": "src/fang/options.cr::method::Fang.with_theme",
+      "name": "with_theme",
+      "kind": "method",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.with_theme",
+      "signature": "(ColorScheme theme) -> Option"
+    },
+    {
+      "id": "src/fang/options.cr::method::Fang.with_version",
+      "name": "with_version",
+      "kind": "method",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.with_version",
+      "signature": "(String version) -> Option"
+    },
+    {
+      "id": "src/fang/options.cr::method::Fang.without_version",
+      "name": "without_version",
+      "kind": "method",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.without_version",
+      "signature": "() -> Option"
+    },
+    {
+      "id": "src/fang/options.cr::method::Fang.with_commit",
+      "name": "with_commit",
+      "kind": "method",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.with_commit",
+      "signature": "(String commit) -> Option"
+    },
+    {
+      "id": "src/fang/options.cr::method::Fang.with_error_handler",
+      "name": "with_error_handler",
+      "kind": "method",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.with_error_handler",
+      "signature": "(ErrorHandler handler) -> Option"
+    },
+    {
+      "id": "src/fang/options.cr::method::Fang.with_help_sections",
+      "name": "with_help_sections",
+      "kind": "method",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.with_help_sections",
+      "signature": "(HelpSectionsFunc fn) -> Option"
+    },
+    {
+      "id": "src/fang/options.cr::method::Fang.with_notify_signal",
+      "name": "with_notify_signal",
+      "kind": "method",
+      "file": "src/fang/options.cr",
+      "qualified_name": "Fang.with_notify_signal",
+      "signature": "(Signal signals) -> Option"
+    },
+    {
+      "id": "src/fang/runner.cr::namespace::Fang",
+      "name": "Fang",
+      "kind": "namespace",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang",
+      "signature": null
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.has_no_opt_def_val?",
+      "name": "has_no_opt_def_val?",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.has_no_opt_def_val?",
+      "signature": "(String name, Cling::Command cmd) -> Bool"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.short_has_no_opt_def_val?",
+      "name": "short_has_no_opt_def_val?",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.short_has_no_opt_def_val?",
+      "signature": "(String name, Cling::Command cmd) -> Bool"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.strip_flags",
+      "name": "strip_flags",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.strip_flags",
+      "signature": "(Array(String) args, Cling::Command cmd) -> Array(String)"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.args_minus_first_x",
+      "name": "args_minus_first_x",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.args_minus_first_x",
+      "signature": "(Array(String) args, String x, Cling::Command cmd) -> Array(String)"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.find_inner",
+      "name": "find_inner",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.find_inner",
+      "signature": "(Cling::Command cmd, Array(String) args) -> Tuple(Cling::Command, Array(String))"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.find_command",
+      "name": "find_command",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.find_command",
+      "signature": "(Cling::Command root, Array(String) args) -> Tuple(Cling::Command, Array(String), Exception?)"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.legacy_args",
+      "name": "legacy_args",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.legacy_args",
+      "signature": "(Cling::Command cmd, Array(String) args) -> Exception?"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.find_suggestions",
+      "name": "find_suggestions",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.find_suggestions",
+      "signature": "(Cling::Command cmd, String typed_name) -> String"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.levenshtein",
+      "name": "levenshtein",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.levenshtein",
+      "signature": "(String a, String b) -> Int32"
+    },
+    {
+      "id": "src/fang/runner.cr::type::Fang.ParsedFlags",
+      "name": "ParsedFlags",
+      "kind": "type",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.ParsedFlags",
+      "signature": null
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.ParsedFlags.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.ParsedFlags.initialize",
+      "signature": "(@options, @changed, @bool_values, @positionals)"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.ParsedFlags.help?",
+      "name": "help?",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.ParsedFlags.help?",
+      "signature": "() -> Bool"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.ParsedFlags.version?",
+      "name": "version?",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.ParsedFlags.version?",
+      "signature": "() -> Bool"
+    },
+    {
+      "id": "src/fang/runner.cr::type::Fang.Runner",
+      "name": "Runner",
+      "kind": "type",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.Runner",
+      "signature": null
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.Runner.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.Runner.initialize",
+      "signature": "(Cling::Command @root, Settings @settings, Array(String) @args)"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.Runner.run",
+      "name": "run",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.Runner.run",
+      "signature": "() -> Exception?"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.Runner.render_help",
+      "name": "render_help",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.Runner.render_help",
+      "signature": "(Cling::Command cmd) -> Nil"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.Runner.init_default_help_flag",
+      "name": "init_default_help_flag",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.Runner.init_default_help_flag",
+      "signature": "(Cling::Command cmd) -> Nil"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.Runner.init_default_version_flag",
+      "name": "init_default_version_flag",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.Runner.init_default_version_flag",
+      "signature": "(Cling::Command cmd) -> Nil"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.Runner.init_default_help_cmd",
+      "name": "init_default_help_cmd",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.Runner.init_default_help_cmd",
+      "signature": "() -> Nil"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.Runner.init_complete_cmd",
+      "name": "init_complete_cmd",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.Runner.init_complete_cmd",
+      "signature": "() -> Nil"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.Runner.completion_candidates",
+      "name": "completion_candidates",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.Runner.completion_candidates",
+      "signature": "(Cling::Command cmd, Array(String) _args, String to_complete) -> Array(String)"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.Runner.default_usage_string",
+      "name": "default_usage_string",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.Runner.default_usage_string",
+      "signature": "(Cling::Command c) -> String"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.Runner.execute_command",
+      "name": "execute_command",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.Runner.execute_command",
+      "signature": "(Cling::Command cmd, Array(String) args) -> Exception?"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.Runner.parse_flags",
+      "name": "parse_flags",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.Runner.parse_flags",
+      "signature": "(Cling::Command cmd, Array(String) args) -> ParsedFlags"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.Runner.assign_option_value",
+      "name": "assign_option_value",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.Runner.assign_option_value",
+      "signature": "(Cling::Option option, String value, Hash(String, String | Array(String) | Bool) provided) -> Nil"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.Runner.parse_bool",
+      "name": "parse_bool",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.Runner.parse_bool",
+      "signature": "(String value) -> Bool?"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.Runner.build_arguments",
+      "name": "build_arguments",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.Runner.build_arguments",
+      "signature": "(Cling::Command cmd, Array(String) positionals) -> Tuple(Cling::Arguments, Array(String), Array(String))"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.build_version",
+      "name": "build_version",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.build_version",
+      "signature": "(Settings settings) -> String"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.execute#decl:v1:df76c2c2462a44e97616c11bbf0a9092c9c584ae13b5131b1a97ba9d4ba7a01b",
+      "name": "execute",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.execute",
+      "signature": "(Cling::Command root, options) -> Exception?"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.execute#decl:v1:840f5a8ad62a1ef5afc85976a9ec510f0454a1ae8d5f537501db7078d19aefbe",
+      "name": "execute",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.execute",
+      "signature": "(Cling::Command root, Array(Option) options) -> Exception?"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.execute!",
+      "name": "execute!",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.execute!",
+      "signature": "(Cling::Command root, options) -> Nil"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.execute_with_args#decl:v1:7021240f0fef2ceef6f20bc594c8821d05d1107c932ee3fa6b03d048574e4ccb",
+      "name": "execute_with_args",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.execute_with_args",
+      "signature": "(Cling::Command root, Array(String)? args, options) -> Exception?"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.execute_with_args#decl:v1:77ae5fa0e48d34dbeaf28105f2cafc2528d54589bbe1abb4ed8afbff8e076715",
+      "name": "execute_with_args",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.execute_with_args",
+      "signature": "(Cling::Command root, Array(String)? args, Array(Option) options) -> Exception?"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.run_execute",
+      "name": "run_execute",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.run_execute",
+      "signature": "(Cling::Command root, Array(String)? args, Array(Option) options) -> Exception?"
+    },
+    {
+      "id": "src/fang/runner.cr::method::Fang.add_man_command",
+      "name": "add_man_command",
+      "kind": "method",
+      "file": "src/fang/runner.cr",
+      "qualified_name": "Fang.add_man_command",
+      "signature": "(Cling::Command root) -> Nil"
+    },
+    {
+      "id": "src/fang/theme.cr::namespace::Fang",
+      "name": "Fang",
+      "kind": "namespace",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::type::Fang.LightDarkColor",
+      "name": "LightDarkColor",
+      "kind": "type",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.LightDarkColor",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::type::Fang.LightDarkFunc",
+      "name": "LightDarkFunc",
+      "kind": "type",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.LightDarkFunc",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::type::Fang.StyleColor",
+      "name": "StyleColor",
+      "kind": "type",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.StyleColor",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::type::Fang.ColorScheme",
+      "name": "ColorScheme",
+      "kind": "type",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.ColorScheme",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::method::Fang.ColorScheme.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.ColorScheme.initialize",
+      "signature": "(StyleColor @base, StyleColor @title, StyleColor @description, StyleColor @codeblock, StyleColor @program, StyleColor @dimmed_argument, StyleColor @comment, StyleColor @flag, StyleColor @flag_default, StyleColor @command, StyleColor @quoted_string, StyleColor @argument, StyleColor @help, StyleColor @dash, Tuple(StyleColor, StyleColor) @error_header, StyleColor @error_details)"
+    },
+    {
+      "id": "src/fang/theme.cr::constant::Fang.TONE_CHARCOAL",
+      "name": "TONE_CHARCOAL",
+      "kind": "constant",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.TONE_CHARCOAL",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::constant::Fang.TONE_ASH",
+      "name": "TONE_ASH",
+      "kind": "constant",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.TONE_ASH",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::constant::Fang.TONE_CHARPLE",
+      "name": "TONE_CHARPLE",
+      "kind": "constant",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.TONE_CHARPLE",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::constant::Fang.TONE_SALT",
+      "name": "TONE_SALT",
+      "kind": "constant",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.TONE_SALT",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::constant::Fang.TONE_MALIBU",
+      "name": "TONE_MALIBU",
+      "kind": "constant",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.TONE_MALIBU",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::constant::Fang.TONE_GUPPY",
+      "name": "TONE_GUPPY",
+      "kind": "constant",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.TONE_GUPPY",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::constant::Fang.TONE_PONY",
+      "name": "TONE_PONY",
+      "kind": "constant",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.TONE_PONY",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::constant::Fang.TONE_CHEEKY",
+      "name": "TONE_CHEEKY",
+      "kind": "constant",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.TONE_CHEEKY",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::constant::Fang.TONE_SQUID",
+      "name": "TONE_SQUID",
+      "kind": "constant",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.TONE_SQUID",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::constant::Fang.TONE_OYSTER",
+      "name": "TONE_OYSTER",
+      "kind": "constant",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.TONE_OYSTER",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::constant::Fang.TONE_GUAC",
+      "name": "TONE_GUAC",
+      "kind": "constant",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.TONE_GUAC",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::constant::Fang.TONE_SMOKE",
+      "name": "TONE_SMOKE",
+      "kind": "constant",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.TONE_SMOKE",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::constant::Fang.TONE_CORAL",
+      "name": "TONE_CORAL",
+      "kind": "constant",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.TONE_CORAL",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::constant::Fang.TONE_SALMON",
+      "name": "TONE_SALMON",
+      "kind": "constant",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.TONE_SALMON",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::constant::Fang.TONE_BUTTER",
+      "name": "TONE_BUTTER",
+      "kind": "constant",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.TONE_BUTTER",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::constant::Fang.TONE_CHERRY",
+      "name": "TONE_CHERRY",
+      "kind": "constant",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.TONE_CHERRY",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::method::Fang.default_theme",
+      "name": "default_theme",
+      "kind": "method",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.default_theme",
+      "signature": "(Bool is_dark) -> ColorScheme"
+    },
+    {
+      "id": "src/fang/theme.cr::method::Fang.default_color_scheme",
+      "name": "default_color_scheme",
+      "kind": "method",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.default_color_scheme",
+      "signature": "(LightDarkFunc c) -> ColorScheme"
+    },
+    {
+      "id": "src/fang/theme.cr::method::Fang.ansi_color_scheme",
+      "name": "ansi_color_scheme",
+      "kind": "method",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.ansi_color_scheme",
+      "signature": "(LightDarkFunc c) -> ColorScheme"
+    },
+    {
+      "id": "src/fang/theme.cr::type::Fang.Styles",
+      "name": "Styles",
+      "kind": "type",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.Styles",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::method::Fang.Styles.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.Styles.initialize",
+      "signature": "(Lipgloss::Style @text, Lipgloss::Style @title, Lipgloss::Style @span, Lipgloss::Style @error_header, Lipgloss::Style @error_text, Lipgloss::Style @flag_description, Lipgloss::Style @flag_default, Codeblock @codeblock, Program @program)"
+    },
+    {
+      "id": "src/fang/theme.cr::type::Fang.Codeblock",
+      "name": "Codeblock",
+      "kind": "type",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.Codeblock",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::method::Fang.Codeblock.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.Codeblock.initialize",
+      "signature": "(Lipgloss::Style @base, Program @program, Lipgloss::Style @text, Lipgloss::Style @comment)"
+    },
+    {
+      "id": "src/fang/theme.cr::type::Fang.Program",
+      "name": "Program",
+      "kind": "type",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.Program",
+      "signature": null
+    },
+    {
+      "id": "src/fang/theme.cr::method::Fang.Program.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.Program.initialize",
+      "signature": "(Lipgloss::Style @name, Lipgloss::Style @command, Lipgloss::Style @flag, Lipgloss::Style @argument, Lipgloss::Style @dimmed_argument, Lipgloss::Style @quoted_string)"
+    },
+    {
+      "id": "src/fang/theme.cr::method::Fang.title_first_word",
+      "name": "title_first_word",
+      "kind": "method",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.title_first_word",
+      "signature": "(String s) -> String"
+    },
+    {
+      "id": "src/fang/theme.cr::method::Fang.title_case_word",
+      "name": "title_case_word",
+      "kind": "method",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.title_case_word",
+      "signature": "(String word) -> String"
+    },
+    {
+      "id": "src/fang/theme.cr::method::Fang.title_word_boundary?",
+      "name": "title_word_boundary?",
+      "kind": "method",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.title_word_boundary?",
+      "signature": "(Char c) -> Bool"
+    },
+    {
+      "id": "src/fang/theme.cr::method::Fang.title_case_run",
+      "name": "title_case_run",
+      "kind": "method",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.title_case_run",
+      "signature": "(String run) -> String"
+    },
+    {
+      "id": "src/fang/theme.cr::method::Fang.must_colorscheme",
+      "name": "must_colorscheme",
+      "kind": "method",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.must_colorscheme",
+      "signature": "(ColorSchemeFunc cs) -> ColorScheme"
+    },
+    {
+      "id": "src/fang/theme.cr::method::Fang.make_styles",
+      "name": "make_styles",
+      "kind": "method",
+      "file": "src/fang/theme.cr",
+      "qualified_name": "Fang.make_styles",
+      "signature": "(ColorScheme cs) -> Styles"
+    },
+    {
+      "id": "src/fang/validators.cr::namespace::Fang",
+      "name": "Fang",
+      "kind": "namespace",
+      "file": "src/fang/validators.cr",
+      "qualified_name": "Fang",
+      "signature": null
+    },
+    {
+      "id": "src/fang/validators.cr::method::Fang.no_args",
+      "name": "no_args",
+      "kind": "method",
+      "file": "src/fang/validators.cr",
+      "qualified_name": "Fang.no_args",
+      "signature": "(Cling::Command cmd, Array(String) args) -> Nil"
+    },
+    {
+      "id": "src/fang/validators.cr::method::Fang.arbitrary_args",
+      "name": "arbitrary_args",
+      "kind": "method",
+      "file": "src/fang/validators.cr",
+      "qualified_name": "Fang.arbitrary_args",
+      "signature": "(Cling::Command cmd, Array(String) args) -> Nil"
+    },
+    {
+      "id": "src/fang/validators.cr::method::Fang.minimum_n_args",
+      "name": "minimum_n_args",
+      "kind": "method",
+      "file": "src/fang/validators.cr",
+      "qualified_name": "Fang.minimum_n_args",
+      "signature": "(Int32 n) -> Proc(Cling::Command, Array(String), Nil)"
+    },
+    {
+      "id": "src/fang/validators.cr::method::Fang.maximum_n_args",
+      "name": "maximum_n_args",
+      "kind": "method",
+      "file": "src/fang/validators.cr",
+      "qualified_name": "Fang.maximum_n_args",
+      "signature": "(Int32 n) -> Proc(Cling::Command, Array(String), Nil)"
+    },
+    {
+      "id": "src/fang/validators.cr::method::Fang.exact_args",
+      "name": "exact_args",
+      "kind": "method",
+      "file": "src/fang/validators.cr",
+      "qualified_name": "Fang.exact_args",
+      "signature": "(Int32 n) -> Proc(Cling::Command, Array(String), Nil)"
+    },
+    {
+      "id": "src/fang/validators.cr::method::Fang.range_args",
+      "name": "range_args",
+      "kind": "method",
+      "file": "src/fang/validators.cr",
+      "qualified_name": "Fang.range_args",
+      "signature": "(Int32 min, Int32 max) -> Proc(Cling::Command, Array(String), Nil)"
+    },
+    {
+      "id": "src/fang/validators.cr::method::Fang.go_quote",
+      "name": "go_quote",
+      "kind": "method",
+      "file": "src/fang/validators.cr",
+      "qualified_name": "Fang.go_quote",
+      "signature": "(String value) -> String"
+    },
+    {
+      "id": "src/fang/writer.cr::namespace::Fang",
+      "name": "Fang",
+      "kind": "namespace",
+      "file": "src/fang/writer.cr",
+      "qualified_name": "Fang",
+      "signature": null
+    },
+    {
+      "id": "src/fang/writer.cr::type::Fang.ColorWriter",
+      "name": "ColorWriter",
+      "kind": "type",
+      "file": "src/fang/writer.cr",
+      "qualified_name": "Fang.ColorWriter",
+      "signature": null
+    },
+    {
+      "id": "src/fang/writer.cr::method::Fang.ColorWriter.initialize",
+      "name": "initialize",
+      "kind": "method",
+      "file": "src/fang/writer.cr",
+      "qualified_name": "Fang.ColorWriter.initialize",
+      "signature": "(IO @forward, Colorprofile::Profile? profile)"
+    },
+    {
+      "id": "src/fang/writer.cr::method::Fang.ColorWriter.write",
+      "name": "write",
+      "kind": "method",
+      "file": "src/fang/writer.cr",
+      "qualified_name": "Fang.ColorWriter.write",
+      "signature": "(Bytes slice) -> Nil"
+    },
+    {
+      "id": "src/fang/writer.cr::method::Fang.ColorWriter.read",
+      "name": "read",
+      "kind": "method",
+      "file": "src/fang/writer.cr",
+      "qualified_name": "Fang.ColorWriter.read",
+      "signature": "(Bytes slice) -> Int32"
+    },
+    {
+      "id": "src/fang/writer.cr::method::Fang.environ",
+      "name": "environ",
+      "kind": "method",
+      "file": "src/fang/writer.cr",
+      "qualified_name": "Fang.environ",
+      "signature": "() -> Array(String)"
+    },
+    {
+      "id": "src/fang/writer.cr::method::Fang.new_color_writer",
+      "name": "new_color_writer",
+      "kind": "method",
+      "file": "src/fang/writer.cr",
+      "qualified_name": "Fang.new_color_writer",
+      "signature": "(IO io) -> ColorWriter"
+    },
+    {
+      "id": "src/fang/writer.cr::method::Fang.enable_virtual_terminal_processing",
+      "name": "enable_virtual_terminal_processing",
+      "kind": "method",
+      "file": "src/fang/writer.cr",
+      "qualified_name": "Fang.enable_virtual_terminal_processing",
+      "signature": "(IO io) -> Nil"
+    }
+  ],
+  "contains": []
+}

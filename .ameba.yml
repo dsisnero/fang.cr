@@ -1,0 +1,30 @@
+Version: "1.7.0"
+
+Excluded:
+  - lib/**/*
+  - vendor/**/*
+  - spec/**/*
+  - temp/**/*
+
+# The port preserves Go identifiers such as isUsageError, is_bracketed and
+# short loop block names beside the upstream implementation.
+Naming/BlockParameterName:
+  Enabled: false
+Naming/PredicateName:
+  Enabled: false
+Naming/AccessorMethodName:
+  Enabled: false
+
+# help_fn/styleExample mirror the upstream functions statement for statement.
+Metrics/CyclomaticComplexity:
+  Enabled: false
+
+# Faithful ports of Go control flow use nilable values and explicit invariants.
+Lint/NotNil:
+  Enabled: false
+Lint/UselessAssign:
+  Enabled: false
+Style/VerboseBlock:
+  Enabled: false
+Style/RedundantNilInControlExpression:
+  Enabled: false

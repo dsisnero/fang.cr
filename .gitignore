@@ -1,0 +1,14 @@
+/lib/
+/bin/
+/.shards/
+*.dwarf
+
+# Libraries don't need dependency lock
+# Dependencies will be locked in applications that use it
+/shard.lock
+
+# Porting store and scratch
+/plans/project/
+/plans/receipts/
+/temp/
+.crystal-cache/
