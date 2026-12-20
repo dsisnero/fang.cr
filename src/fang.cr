@@ -1,3 +1,10 @@
+module Fang
+  {% begin %}
+    {% version_line = read_file("#{__DIR__}/../shard.yml").lines.select(&.starts_with?("version:")).first %}
+    VERSION = {{ version_line.split(":").last.strip }}
+  {% end %}
+end
+
 require "cling"
 require "lipgloss"
 require "colorprofile"
@@ -14,7 +21,3 @@ require "./fang/help"
 require "./fang/completion"
 require "./fang/manpage"
 require "./fang/runner"
-
-module Fang
-  VERSION = "2.1.0"
-end

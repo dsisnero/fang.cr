@@ -124,7 +124,7 @@ $ ./greet Ada --caps --suffix=!!
 HELLO, ADA!!
 
 $ ./greet --help        # styled help + built-in flags/commands
-$ ./greet --version     # "greet version unknown (built from source)"
+$ ./greet --version     # "greet version <Fang::VERSION from shard.yml>"
 $ ./greet --nope        # styled error + Try --help for usage.
 $ ./greet man | head    # roff manpage
 $ ./greet completion nushell | head

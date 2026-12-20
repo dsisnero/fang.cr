@@ -19,6 +19,9 @@ in place of Cobra.
 - Default and ANSI color schemes, adaptive light/dark selection and Crystal
   snake_case equivalents of all upstream option constructors.
 - Automatic `--version` handling and abbreviated commit SHA formatting.
+  `Fang::VERSION` is read from `shard.yml` at compile time and is the default
+  version when `with_version` is not supplied; overriding is available with
+  `with_version`.
 - Hidden `man` command with a Crystal port of mango/roff man page generation.
 - Default `completion` command with `bash`, `zsh`, `fish`, `powershell` and
   `nushell` subcommands; nushell output is byte-compatible with upstream.

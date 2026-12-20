@@ -32,6 +32,9 @@ Porting CLI defaults to the sibling `../porting/bin/porting` checkout; override
 - Upstream: `https://github.com/charmbracelet/fang.git`, vendored at
   `vendor/fang` (tag `v2.1.0`, commit
   `f7b70efb6ad49e553a6a293da747238de470d79d`).
+- Version: `shard.yml`'s `version:` is the single source of truth;
+  `Fang::VERSION` is generated from it at compile time and used as the default
+  `--version` value.
 - Upstream tests and golden files live in `vendor/fang/testdata` and are
   copied byte-for-byte to `spec/testdata`.
 - Fang's Cobra dependency is replaced by Cling. Fang-specific metadata

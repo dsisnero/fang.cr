@@ -77,3 +77,6 @@ shells other than nushell, and Crystal's lack of `debug.BuildInfo`.
   incremental `make build-examples` target.
 - 2026-12-20 — Added README "Why Fang?" section and `docs/why-fang.md`
   explaining Fang's role above Cling/Cobra and its concrete usage benefits.
+- 2026-12-20 — `Fang::VERSION` now derives from `shard.yml` at compile time
+  and is used as the default `--version`; updating `shard.yml` updates both
+  metadata and CLI version.

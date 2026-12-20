@@ -21,9 +21,9 @@ framework.
 
 - **Fancy output**: fully styled help and usage pages
 - **Fancy errors**: fully styled errors
-- **Automatic `--version`**: set it to a version of your choice (Crystal has no
-  Go-style build info; without `with_version` fang reports
-  `unknown (built from source)`)
+- **Automatic `--version`**: defaults to `Fang::VERSION`, which is read from
+  `shard.yml` at compile time, or set it to a version of your choice with
+  `with_version`
 - **Manpages**: Adds a hidden `man` command to generate _manpages_ using a port
   of [mango][mango] and roff[^1]
 - **Completions**: Adds a `completion` command to generate shell completions
@@ -294,6 +294,12 @@ Fang.execute(
   Fang.with_color_scheme_func(->(ld : Fang::LightDarkFunc) { Fang.ansi_color_scheme(ld) })
 )
 ```
+
+`Fang::VERSION` is generated at compile time from this shard's `shard.yml`
+(`version:`), so that is the single place to bump the library release:
+`Fang.execute` uses it automatically for `--version` when no explicit version
+is given. Applications using Fang should pass `with_version("my-app-version")`
+if they want their own application version instead of the Fang shard version.
 
 Available options:
 

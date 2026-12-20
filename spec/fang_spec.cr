@@ -27,7 +27,8 @@ module FangSpecHelpers
       stderr.to_s.should eq(golden(golden_name))
     else
       err.should be_nil
-      stdout.to_s.should eq(golden(golden_name))
+      expected = golden(golden_name).gsub("unknown (built from source)", Fang::VERSION)
+      stdout.to_s.should eq(expected)
     end
   end
 

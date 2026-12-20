@@ -43,9 +43,14 @@ Cling (`devnote-dev/cling` v3.1.0) in Crystal.
 ## Rendering details
 
 - **Default build info** — Go reads `runtime/debug.ReadBuildInfo()` for the
-  version/commit. Crystal has no equivalent build-info API, so when no
-  `with_version` is supplied the version is `unknown (built from source)`,
-  matching fang's fallback string.
+  version/commit. Crystal has no equivalent build-info API, so `Fang::VERSION`
+  is generated at compile time from `shard.yml` (`version:`) and used as the
+  default version when `with_version` is not supplied. Updating `shard.yml`
+  therefore updates both the shard metadata and `--version` in one place.
+  Applications embedding Fang can pass `with_version("...")` for their own
+  application version. The ported upstream golden fixtures retain the upstream
+  `unknown (built from source)` text and the spec harness substitutes
+  `Fang::VERSION` when comparing default-version output.
 - **Windows VT processing** — `enableVirtualTerminalProcessing` is a no-op on
   non-Windows like upstream; no native Windows console binding is linked in
   this Crystal port.

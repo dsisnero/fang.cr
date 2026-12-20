@@ -37,8 +37,17 @@ private def run_fang(root : Cling::Command, args : Array(String), options = [] o
 end
 
 describe Fang do
-  it "exposes the upstream release version" do
-    Fang::VERSION.should eq("2.1.0")
+  it "reads VERSION from shard.yml" do
+    shard_yml = File.read(File.join(__DIR__, "..", "shard.yml"))
+    version_line = shard_yml.split('\n').find(&.starts_with?("version:")).not_nil!
+    version_line.split(':').last.strip.should eq(Fang::VERSION)
+  end
+
+  it "uses Fang::VERSION as the default version" do
+    root = Fang::Command.new("app", short: "An app")
+    err, out, _err = run_fang(root, ["--version"])
+    err.should be_nil
+    out.should eq("app version #{Fang::VERSION}\n")
   end
 
   describe "execution" do

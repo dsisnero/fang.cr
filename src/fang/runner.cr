@@ -585,9 +585,7 @@ module Fang
   def self.build_version(settings : Settings) : String
     commit = settings.commit
     version = settings.version
-    if version.empty?
-      version = "unknown (built from source)"
-    end
+    version = VERSION if version.empty?
     if commit.bytesize >= SHA_LEN
       version += " (#{commit[0, SHA_LEN]})"
     end
