@@ -26,6 +26,9 @@ in place of Cobra.
   characterization specs.
 - Porting ledger (`plans/inventory/go_baseline.json`, SQLite store workflow),
   parity plan, entrypoint docs and documented intentional divergences.
+- Crystal ports of the upstream example in `examples/fang_example.cr`
+  (`Fang::Command` syntax) and `examples/cling_example.cr`
+  (`Cling::Command` syntax), with an incremental `make build-examples` target.
 
 ### Changed
 

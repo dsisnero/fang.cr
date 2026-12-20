@@ -72,3 +72,6 @@ shells other than nushell, and Crystal's lack of `debug.BuildInfo`.
   golden fixtures green (43 spec examples), plus 16 characterization examples.
 - 2026-12-20 — docs and README ported from upstream, CHANGELOG added, release
   tagged `v2.1.0` matching upstream fang.
+- 2026-12-20 — README Cling guide and both upstream-example ports
+  (`examples/fang_example.cr`, `examples/cling_example.cr`) added with the
+  incremental `make build-examples` target.

@@ -17,6 +17,7 @@ make install       # shards install
 make format        # crystal tool format --check src spec
 make lint          # ameba src spec
 make test          # crystal spec
+make build-examples # build examples/*.cr incrementally into bin/examples/
 make inventory     # porting audit of the Go ledger against vendor/fang
 make porting-init  # create plans/project/ from the committed seed
 make porting-baseline

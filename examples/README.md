@@ -1,0 +1,22 @@
+# Examples
+
+Both examples are Crystal ports of upstream
+[`vendor/fang/example/main.go`](../vendor/fang/example/main.go) and expose the
+same commands, flags, command groups, aliases, examples and errors.
+
+- `fang_example.cr` — written with `Fang::Command` / `Fang::Command.create`.
+- `cling_example.cr` — written with `Cling::Command` subclasses (`setup` and
+  `run`).
+
+Build both (incrementally, rebuilding only when `src/` or the example changes):
+
+```bash
+make build-examples
+```
+
+Run one:
+
+```bash
+bin/examples/fang_example --help
+bin/examples/cling_example --help
+```

@@ -78,9 +78,60 @@ end
 
 That's all there is to it!
 
-For a runnable command, use `Fang::Command.create` and implement the handler.
-You can also subclass `Cling::Command` directly; Cling's `setup`, `arguments`,
-`options`, `pre_run`, `run`, `post_run` and error hooks keep working:
+### Using with Cling
+
+Fang is built on Cling. Define a normal `Cling::Command` subclass with
+`setup` and `run`, then pass it to `Fang.execute`. Fang adds styled help,
+`--version`, the hidden `man` command and completions, and calls Cling's
+`pre_run`, `run`, `post_run` and error hooks as usual:
+
+```crystal
+require "fang"
+
+class GreetCommand < Cling::Command
+  def setup : Nil
+    @name = "greet"
+    @summary = "Greets a person"
+    @description = "A small example showing Cling arguments and options."
+
+    add_argument "name", description: "the person to greet", required: true
+    add_option 'c', "caps", description: "greet with capitals"
+    add_option "suffix", description: "punctuation suffix", type: :single, default: "!"
+  end
+
+  def run(arguments : Cling::Arguments, options : Cling::Options) : Nil
+    suffix = options.get?("suffix").try(&.as_s?) || "!"
+    message = "Hello, #{arguments.get("name").as_s}#{suffix}"
+    message = message.upcase if options.has?("caps")
+    stdout.puts message
+  end
+end
+
+root = GreetCommand.new
+if error = Fang.execute(root)
+  exit 1
+end
+```
+
+With this command:
+
+```console
+$ greet Ada --caps --suffix=!!
+HELLO, ADA!!
+
+$ greet --help
+# styled fang help with arguments, options and fang's built-in flags
+```
+
+Cling's own command metadata (`@name`, `@summary`, `@description`,
+`add_argument`, `add_option`, `add_aliases`, `add_command`, `pre_run`, `run`,
+`post_run`, `on_error`) keeps working. Fang adds the extra fields Cling does not
+have as extension methods: `use`, `example`, `group_id`, `fang_persistent_flag`,
+`fang_add_group` and `fang_args_validator`.
+
+### Fang::Command convenience syntax
+
+For a runnable command without a class, use `Fang::Command.create`:
 
 ```crystal
 root = Fang::Command.create(
@@ -97,6 +148,26 @@ end
 
 `Fang.execute` returns `nil` on success or the error after printing it with the
 configured error handler. Use `Fang.execute!` to raise instead.
+
+### Full example
+
+The repository contains two complete ports of upstream
+[`vendor/fang/example/main.go`](vendor/fang/example/main.go) with the same
+commands, flags, command groups, aliases, examples and errors:
+
+- [`examples/fang_example.cr`](examples/fang_example.cr) — `Fang::Command`
+  builder syntax
+- [`examples/cling_example.cr`](examples/cling_example.cr) — plain
+  `Cling::Command` subclass syntax
+
+Build them incrementally with `make build-examples`, which only rebuilds an
+example when that example or a file in `src/` changes:
+
+```console
+$ make build-examples
+$ bin/examples/fang_example --help
+$ bin/examples/cling_example --help
+```
 
 ### Options
 
@@ -162,6 +233,7 @@ make format
 make lint
 make test
 make inventory
+make build-examples
 ```
 
 ## Contributing
