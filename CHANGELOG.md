@@ -34,7 +34,9 @@ in place of Cobra.
   (`Cling::Command` syntax), with an incremental `make build-examples` target.
   The example `--format` flag now documents Crystal stdlib ECR templates and
   renders `--format=ecr` through `examples/message.ecr` (plus `--format=json`)
-  instead of referencing Go templates.
+  instead of referencing Go templates. Accepted values are `table`, `json` and
+  `ecr`; unknown values (including a mistakenly passed `--json`) produce a
+  usage error.
 - README section and `docs/why-fang.md` explaining Fang's value beyond Cling
   and Cobra, what it owns vs what Cling owns, and when to use it.
 

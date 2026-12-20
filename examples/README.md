@@ -25,3 +25,15 @@ bin/examples/cling_example --format=json
 
 The examples use Crystal's stdlib `ECR` templating for the `--format=ecr`
 mode; `examples/message.ecr` is compiled into the binaries at build time.
+
+`--format` takes a value (`table`, `json`, or `ecr`). Use either form:
+
+```bash
+bin/examples/fang_example --format=json
+bin/examples/fang_example --format json
+bin/examples/fang_example --format=ecr
+bin/examples/fang_example --format=table
+```
+
+`--format --json` is not a separate `--json` flag: `--json` is consumed as the
+format value and rejected as an unsupported format.

@@ -5,11 +5,12 @@ require "../src/fang"
 
 # Crystal port of vendor/fang/example/main.go using Cling::Command syntax.
 FORMAT_DESCRIPTION = <<-TEXT
-  Pretty-print the output using a Crystal stdlib ECR template or one of the following special values
-  'table':            Print output in table format (default)
-  'json':             Print in JSON format
-  'ecr':              Print output using the ECR template examples/message.ecr
-  ECR templates are compiled into the binary at build time; see https://crystal-lang.org/api/ECR.html
+  Pretty-print the output using a Crystal stdlib ECR template: --format=<value>
+  'table':   Print output in table format (default)
+  'json':    Print in JSON format
+  'ecr':     Print output using the ECR template examples/message.ecr
+  Use --format=json (or --format json). ECR templates compile at build time.
+  See https://crystal-lang.org/api/ECR.html
   TEXT
 
 ROOT_EXAMPLE = <<-EXAMPLE
@@ -77,12 +78,14 @@ LONG_ERROR = "a super long error string that is meant to test the error handling
 module ExampleFormat
   def self.render(format : String, message : String) : String
     case format
+    when "", "table"
+      message
     when "json"
       {"message" => message}.to_json
     when "ecr"
       ECR.render("#{__DIR__}/message.ecr").chomp
     else
-      message
+      raise ArgumentError.new("unsupported format #{format.inspect}; expected table, json, or ecr")
     end
   end
 end

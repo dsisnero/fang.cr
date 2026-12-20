@@ -274,7 +274,8 @@ commands, flags, command groups, aliases, examples and errors:
 Both examples demonstrate Crystal's stdlib **ECR** template system for the
 `--format=ecr` mode using [`examples/message.ecr`](examples/message.ecr)
 (compiled into the binary at build time), alongside `--format=json` and the
-default `table` output.
+default `table` output. `--format` takes a value with either
+`--format=json` or `--format json`; `--json` is not a separate flag.
 
 Build them incrementally with `make build-examples`, which only rebuilds an
 example when that example, an ECR template, or a file in `src/` changes:
