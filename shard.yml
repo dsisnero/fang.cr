@@ -20,6 +20,8 @@ dependencies:
     version: "~> 0.1.1"
   ansi:
     github: dsisnero/ansi
+  ultraviolet:
+    github: dsisnero/ultraviolet
 
 development_dependencies:
   ameba:

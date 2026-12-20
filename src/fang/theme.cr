@@ -1,4 +1,5 @@
 require "lipgloss"
+require "ultraviolet"
 
 module Fang
   alias LightDarkColor = Lipgloss::LightDarkColor
@@ -230,9 +231,34 @@ module Fang
   def self.must_colorscheme(cs : ColorSchemeFunc) : ColorScheme
     is_dark = false
     if Fang.stdout_is_terminal?
-      is_dark = Lipgloss.has_dark_background(STDIN, STDOUT)
+      is_dark = with_raw_terminal do
+        Lipgloss.has_dark_background(STDIN, STDOUT)
+      end
     end
     cs.call(Lipgloss.light_dark(is_dark))
+  end
+
+  # Lipgloss's background-color query expects the terminal input in raw mode
+  # so the terminal reply is not echoed back to the screen as escape sequences.
+  private def self.with_raw_terminal(&block : -> Bool) : Bool
+    console = Ultraviolet::Console.new_console(STDIN, STDOUT)
+    raw = false
+    begin
+      console.make_raw
+      raw = true
+    rescue
+      raw = false
+    end
+    begin
+      block.call
+    ensure
+      if raw
+        begin
+          console.restore
+        rescue
+        end
+      end
+    end
   end
 
   def self.make_styles(cs : ColorScheme) : Styles

@@ -36,3 +36,9 @@ in place of Cobra.
   layered onto `Cling::Command`.
 - `title_first_word` uses Crystal's `String#capitalize` through a word-boundary
   compatibility layer rather than reimplementing Unicode casing.
+
+### Fixed
+
+- Put the terminal input in raw mode while querying the background color for
+  adaptive themes, then restore it, preventing OSC 11/DA1 terminal replies from
+  being echoed as stray escape sequences at the start/end of `--help` output.
