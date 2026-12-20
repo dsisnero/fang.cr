@@ -24,3 +24,5 @@
 5. Follow the porting loop in `AGENTS.md`: port behavior/tests first, update
    the ledger with `porting update`, export the seed, refresh the plan and
    commit atomically.
+6. Releases track upstream tags (currently `v2.1.0`); update `VERSION` in
+   `src/fang.cr`, `shard.yml`, `CHANGELOG.md` and docs when releasing.

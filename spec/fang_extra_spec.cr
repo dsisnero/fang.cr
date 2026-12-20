@@ -37,6 +37,10 @@ private def run_fang(root : Cling::Command, args : Array(String), options = [] o
 end
 
 describe Fang do
+  it "exposes the upstream release version" do
+    Fang::VERSION.should eq("2.1.0")
+  end
+
   describe "execution" do
     it "parses flags and arguments for a runnable command" do
       root = Fang::Command.create("app", short: "An app", use: "app [args]") do |cmd, args, opts|

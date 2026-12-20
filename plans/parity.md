@@ -70,3 +70,5 @@ shells other than nushell, and Crystal's lack of `debug.BuildInfo`.
 
 - 2026-12-20 — initial port of fang v2.1.0 onto Cling v3.1.0; all upstream
   golden fixtures green (43 spec examples), plus 16 characterization examples.
+- 2026-12-20 — docs and README ported from upstream, CHANGELOG added, release
+  tagged `v2.1.0` matching upstream fang.

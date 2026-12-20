@@ -1,0 +1,35 @@
+# Changelog
+
+All notable changes to this project are documented in this file. The Crystal
+port tracks upstream [charmbracelet/fang](https://github.com/charmbracelet/fang)
+releases; released versions use the same release tags as upstream.
+
+## v2.1.0 (2026-12-20)
+
+Initial Crystal port of `charmbracelet/fang` v2.1.0
+(`f7b70efb6ad49e553a6a293da747238de470d79d`), using `devnote-dev/cling` v3.1.0
+in place of Cobra.
+
+### Added
+
+- `Fang.execute` / `Fang.execute!` command execution with Cling command trees,
+  arguments, flags, help topics, persistent flags, groups and lifecycle hooks.
+- Styled help, usage, examples, flag descriptions, help sections and styled
+  error handling with usage hints.
+- Default and ANSI color schemes, adaptive light/dark selection and Crystal
+  snake_case equivalents of all upstream option constructors.
+- Automatic `--version` handling and abbreviated commit SHA formatting.
+- Hidden `man` command with a Crystal port of mango/roff man page generation.
+- Default `completion` command with `bash`, `zsh`, `fish`, `powershell` and
+  `nushell` subcommands; nushell output is byte-compatible with upstream.
+- Ported upstream golden fixtures, upstream tests and additional
+  characterization specs.
+- Porting ledger (`plans/inventory/go_baseline.json`, SQLite store workflow),
+  parity plan, entrypoint docs and documented intentional divergences.
+
+### Changed
+
+- Cobra command definitions are replaced by Cling commands with fang metadata
+  layered onto `Cling::Command`.
+- `title_first_word` uses Crystal's `String#capitalize` through a word-boundary
+  compatibility layer rather than reimplementing Unicode casing.
